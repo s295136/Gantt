@@ -122,7 +122,7 @@
                 <input type="file" id="file-import" class="hidden" accept=".json">
             </label>
             <button id="btn-reset-demo" class="px-3 py-1.5 bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/40 text-xs font-medium rounded-md transition flex items-center gap-1.5">
-                <i class="fa-solid fa-rotate-left"></i> 載入範例
+                <i class="fa-solid fa-rotate-left"></i> 清空資料
             </button>
             <button id="btn-print" class="px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-medium rounded-md shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-print"></i> 列印 / PDF
@@ -148,9 +148,9 @@
             <div class="h-4 w-px bg-slate-200"></div>
             <div class="flex items-center space-x-1.5">
                 <span class="text-slate-500 font-medium">專案起止時間:</span>
-                <input type="date" id="input-proj-start" value="2026-08-01" class="px-2 py-0.5 border border-slate-300 rounded text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-white focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none transition">
+                <input type="date" id="input-proj-start" value="" class="px-2 py-0.5 border border-slate-300 rounded text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-white focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none transition">
                 <span class="text-slate-400 font-bold">~</span>
-                <input type="date" id="input-proj-end" value="2027-07-31" class="px-2 py-0.5 border border-slate-300 rounded text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-white focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none transition">
+                <input type="date" id="input-proj-end" value="" class="px-2 py-0.5 border border-slate-300 rounded text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-white focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none transition">
                 <button id="btn-autofit-dates" class="px-2 py-0.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 rounded text-[11px] font-medium transition flex items-center gap-1" title="自動抓取任務最小開始日與最大結束日">
                     <i class="fa-solid fa-wand-magic-sparkles text-brand-600"></i> 自動抓取日期
                 </button>
@@ -428,21 +428,6 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
     <script>
-        // --- DATA STATE & INITIAL DEMO DATA ---
-        const DEMO_TASKS = [
-            { id: 1, name: "Example 專案啟動與需求分析", owner: "張經理", start: "2026-08-01", duration: 60, progress: 60, color: "dark", parentId: null, expanded: true, isMilestone: false, predecessor: "", remark: "核心第一階段" },
-            { id: 2, name: "Example Task 1: 需求收集與訪談", owner: "李設計", start: "2026-08-01", duration: 20, progress: 80, color: "emerald", parentId: 1, expanded: true, isMilestone: false, predecessor: "", remark: "訪談各部門" },
-            { id: 3, name: "Example Task 2: 系統規格書 (SRS)", owner: "王架構", start: "2026-08-21", duration: 20, progress: 50, color: "blue", parentId: 1, expanded: true, isMilestone: false, predecessor: "2", remark: "規格定稿" },
-            { id: 4, name: "Example Task 3: 架構與 UI/UX 原型", owner: "陳工程", start: "2026-09-10", duration: 20, progress: 20, color: "purple", parentId: 1, expanded: true, isMilestone: false, predecessor: "3", remark: "Figma UI/UX" },
-            { id: 5, name: "Example Milestone: 需求階段簽核", owner: "張經理", start: "2026-09-30", duration: 0, progress: 0, color: "amber", parentId: 1, expanded: true, isMilestone: true, predecessor: "4", remark: "里程碑節點" },
-            { id: 6, name: "程式開發與 API 對接", owner: "開發團隊", start: "2026-10-01", duration: 180, progress: 10, color: "dark", parentId: null, expanded: true, isMilestone: false, predecessor: "5", remark: "核心開發 phase" },
-            { id: 7, name: "後端 Core API 開發", owner: "黃工程", start: "2026-10-01", duration: 90, progress: 20, color: "blue", parentId: 6, expanded: true, isMilestone: false, predecessor: "5", remark: "RESTful API" },
-            { id: 8, name: "前端 UI 畫面與連線", owner: "林工程", start: "2027-01-01", duration: 90, progress: 0, color: "blue", parentId: 6, expanded: true, isMilestone: false, predecessor: "7", remark: "React View" },
-            { id: 9, name: "系統整合測試與上線", owner: "張經理", start: "2027-04-01", duration: 120, progress: 0, color: "dark", parentId: null, expanded: true, isMilestone: false, predecessor: "6", remark: "驗收與上線" },
-            { id: 10, name: "UAT 驗收測試", owner: "QA 團隊", start: "2027-04-01", duration: 60, progress: 0, color: "emerald", parentId: 9, expanded: true, isMilestone: false, predecessor: "8", remark: "測試環境驗證" },
-            { id: 11, name: "正式部署與營運移交", owner: "DevOps", start: "2027-06-01", duration: 60, progress: 0, color: "purple", parentId: 9, expanded: true, isMilestone: false, predecessor: "10", remark: "正式上線" }
-        ];
-
         class GanttApp {
             constructor() {
                 const storedGasUrl = localStorage.getItem('gantt_gas_url');
@@ -451,25 +436,27 @@
                 this.spreadsheetId = localStorage.getItem('gantt_gsheet_id') || '1v6AA-vdRwrecNBIqP5koWKHukYVYREbwuhzN0-F3Y98';
                 this.gasWebappUrl = (storedGasUrl && storedGasUrl.startsWith('http')) ? storedGasUrl : defaultGasUrl;
 
-                // 【修改處】網頁開啟時不預載歷史自訂日期，確保以最新任務起止日為準
+                // 每次打開頁面時自動清理歷史快取，完全以 Google Sheet 資料為準
+                localStorage.removeItem('gantt_tasks_data');
+
                 this.projStartDateStr = '';
                 this.projEndDateStr = '';
                 this.userCustomDates = false;
 
-                this.tasks = JSON.parse(localStorage.getItem('gantt_tasks_data')) || DEMO_TASKS;
+                this.tasks = [];
                 this.viewScale = 'day'; // 'day', 'week', 'month'
                 this.cellWidth = 36; // px per unit
                 this.rowHeight = 40; // px height of each task row
                 this.searchTerm = '';
-                this.startDate = new Date("2026-08-01");
-                this.totalDays = 365;
+                this.startDate = new Date();
+                this.totalDays = 30;
 
                 this.initDOM();
                 this.calculateProjectScope();
                 this.bindEvents();
                 this.render();
 
-                // Auto-fetch Google Sheet data upon page load
+                // 網頁載入時自動從 Google Sheet 載入最新資料
                 if (this.gasWebappUrl || this.spreadsheetId) {
                     this.fetchFromGoogleSheet(true);
                 }
@@ -527,7 +514,6 @@
                 let pStart = minStart;
                 let pEnd = maxEnd;
 
-                // If user custom override is active, respect input values
                 if (this.userCustomDates && this.projStartDateStr && this.projEndDateStr) {
                     const customStart = this.parseDate(this.projStartDateStr);
                     const customEnd = this.parseDate(this.projEndDateStr);
@@ -535,8 +521,8 @@
                     if (!isNaN(customEnd.getTime())) pEnd = customEnd;
                 }
 
-                if (!pStart) pStart = new Date("2026-08-01");
-                if (!pEnd) pEnd = new Date("2027-07-31");
+                if (!pStart) pStart = new Date();
+                if (!pEnd) pEnd = this.addDays(pStart, 30);
 
                 if (pEnd < pStart) {
                     pEnd = this.addDays(pStart, 30);
@@ -546,7 +532,6 @@
                 const diffTime = Math.abs(pEnd - pStart);
                 this.totalDays = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1);
 
-                // Update date input UI elements
                 if (this.dom.inputProjStart) this.dom.inputProjStart.value = this.formatDateISO(pStart);
                 if (this.dom.inputProjEnd) this.dom.inputProjEnd.value = this.formatDateISO(pEnd);
             }
@@ -567,7 +552,9 @@
             }
 
             formatDateISO(date) {
-                if (!(date instanceof Date) || isNaN(date)) return "2026-08-01";
+                if (!(date instanceof Date) || isNaN(date)) {
+                    date = new Date();
+                }
                 const y = date.getFullYear();
                 const m = String(date.getMonth() + 1).padStart(2, '0');
                 const d = String(date.getDate()).padStart(2, '0');
@@ -575,12 +562,18 @@
             }
 
             parseDate(dateStr) {
-                if (!dateStr) return new Date("2026-08-01");
-                const parts = String(dateStr).split('-');
+                if (!dateStr) return new Date();
+                const str = String(dateStr).replace(/\//g, '-').trim();
+                const parts = str.split('-');
                 if (parts.length === 3) {
-                    return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+                    const y = parseInt(parts[0]);
+                    const m = parseInt(parts[1]) - 1;
+                    const d = parseInt(parts[2]);
+                    const parsed = new Date(y, m, d);
+                    if (!isNaN(parsed.getTime())) return parsed;
                 }
-                return new Date(dateStr);
+                const d = new Date(dateStr);
+                return isNaN(d.getTime()) ? new Date() : d;
             }
 
             addDays(date, days) {
@@ -693,7 +686,6 @@
                     };
                 });
 
-                // Click task name to jump/scroll directly to bar on timeline
                 this.dom.taskTableBody.querySelectorAll('.btn-locate-task').forEach(span => {
                     span.onclick = () => {
                         const id = parseInt(span.dataset.id);
@@ -772,7 +764,6 @@
                 this.dom.ganttBarsContainer.innerHTML = '';
                 const totalHeight = Math.max(tasks.length * this.rowHeight, 400);
                 
-                // Ensure all background layers stretch to full task count height
                 this.dom.ganttBarsContainer.style.height = `${totalHeight}px`;
                 this.dom.ganttBgGrid.style.height = `${totalHeight}px`;
                 this.dom.svgLayer.style.height = `${totalHeight}px`;
@@ -872,7 +863,6 @@
                 const gasUrl = this.dom.inputGasUrl.value.trim() || this.gasWebappUrl;
                 const sheetId = this.dom.inputGsheetId.value.trim() || this.spreadsheetId;
 
-                // Priority 1: Fetch via Web App URL using JSONP callback
                 if (gasUrl) {
                     const callbackName = 'ganttGasCallback_' + Date.now();
                     const oldScript = document.getElementById('gas-jsonp-script');
@@ -884,9 +874,12 @@
                         if (scriptElem) scriptElem.remove();
 
                         if (Array.isArray(resData) && resData.length > 0) {
-                            this.tasks = resData;
+                            // 補強每筆任務的 start 日期格式為 YYYY-MM-DD
+                            this.tasks = resData.map(t => ({
+                                ...t,
+                                start: this.formatDateISO(this.parseDate(t.start))
+                            }));
 
-                            // 【新增】匯入成功後重置自訂日期，讓起止時間根據最新任務自動重新計算
                             this.userCustomDates = false;
                             this.projStartDateStr = '';
                             this.projEndDateStr = '';
@@ -895,9 +888,9 @@
 
                             this.saveState();
                             this.render();
-                            this.showToast(`成功經由 Web App 載入 ${resData.length} 筆任務與最新時程！`);
+                            this.showToast(`成功從 Google Sheet 載入 ${resData.length} 筆任務與最新時程！`);
                         } else if (!isInitial) {
-                            this.showToast("試算表尚無任務資料，可直接點擊「寫入/同步至 Google Sheet」初始化寫入資料。", "info");
+                            this.showToast("試算表尚無任務資料", "info");
                         }
                     };
 
@@ -914,7 +907,6 @@
                     return;
                 }
 
-                // Priority 2: Fallback to GViz JSONP
                 if (sheetId) {
                     this.fetchFromGviz(sheetId, isInitial);
                 }
@@ -937,60 +929,47 @@
 
                     const rows = jsonObj.table.rows;
                     if (rows.length === 0) {
-                        if (!isInitial) this.showToast("Google Sheet 目前為空白！請點擊「寫入/同步至 Google Sheet」寫入初始化資料。", "info");
+                        if (!isInitial) this.showToast("Google Sheet 目前為空白！", "info");
                         return;
                     }
 
-                    // 【新增】先掃描整個資料庫 D欄，找出真正的最小開始日期
-        let dbMinDate = null;
-        rows.forEach(r => {
-            if (!r || !r.c || !r.c[3]) return;
-            let rawDate = null;
-            const cell = r.c[3];
-            
-            if (typeof cell.v === 'string' && cell.v.startsWith('Date(')) {
-                const dParts = cell.v.match(/\d+/g);
-                if (dParts && dParts.length >= 3) {
-                    rawDate = new Date(dParts[0], dParts[1], dParts[2]);
-                }
-            } else if (cell.v) {
-                rawDate = this.parseDate(String(cell.f || cell.v).replace(/\//g, '-'));
-            }
+                    // 轉換日期儲存格為標準 ISO YYYY-MM-DD
+                    const extractISO = (cell) => {
+                        if (!cell) return null;
+                        let d = null;
+                        if (typeof cell.v === 'string' && cell.v.startsWith('Date(')) {
+                            const p = cell.v.match(/\d+/g);
+                            if (p && p.length >= 3) d = new Date(parseInt(p[0]), parseInt(p[1]), parseInt(p[2]));
+                        } else {
+                            const str = String(cell.f || cell.v || '').replace(/\//g, '-').trim();
+                            if (str) d = this.parseDate(str);
+                        }
+                        return (d && !isNaN(d.getTime())) ? this.formatDateISO(d) : null;
+                    };
 
-            if (rawDate && !isNaN(rawDate.getTime())) {
-                if (!dbMinDate || rawDate < dbMinDate) {
-                    dbMinDate = rawDate;
-                }
-            }
-        });
+                    // 掃描 D 欄找出資料庫中的最小開始日期
+                    let dbMinDateObj = null;
+                    rows.forEach(r => {
+                        if (r && r.c && r.c[3]) {
+                            const iso = extractISO(r.c[3]);
+                            if (iso) {
+                                const d = this.parseDate(iso);
+                                if (!dbMinDateObj || d < dbMinDateObj) dbMinDateObj = d;
+                            }
+                        }
+                    });
 
-        // 若有找到日期就以最小值為預設值，否則退回今日
-        const fallbackDefaultStart = dbMinDate ? this.formatDateISO(dbMinDate) : this.formatDateISO(new Date());
+                    const fallbackDefaultStart = dbMinDateObj ? this.formatDateISO(dbMinDateObj) : this.formatDateISO(new Date());
 
-        // 開始解析各筆任務
-        const parsedTasks = [];
-        rows.forEach((r, idx) => {
-            if (!r.c) return;
-            const c = r.c;
-            const id = c[0] ? (parseInt(c[0].v) || idx + 1) : idx + 1;
-            const name = c[1] ? String(c[1].v) : `Task ${id}`;
-            const owner = c[2] ? String(c[2].v) : '';
+                    const parsedTasks = [];
+                    rows.forEach((r, idx) => {
+                        if (!r.c) return;
+                        const c = r.c;
+                        const id = c[0] ? (parseInt(c[0].v) || idx + 1) : idx + 1;
+                        const name = c[1] ? String(c[1].v) : `Task ${id}`;
+                        const owner = c[2] ? String(c[2].v) : '';
 
-            // 使用動態計算出的最小值作為預設日期
-            let startStr = fallbackDefaultStart;
-            if (c[3]) {
-                if (typeof c[3].v === 'string' && c[3].v.startsWith('Date(')) {
-                    const dParts = c[3].v.match(/\d+/g);
-                    if (dParts && dParts.length >= 3) {
-                        const d = new Date(dParts[0], dParts[1], dParts[2]);
-                        startStr = this.formatDateISO(d);
-                    }
-                } else if (c[3].f) {
-                    startStr = c[3].f.replace(/\//g, '-');
-                } else if (c[3].v) {
-                    startStr = String(c[3].v);
-                }
-            }
+                        const startStr = extractISO(c[3]) || fallbackDefaultStart;
 
                         const duration = c[4] ? (parseInt(c[4].v) || 1) : 1;
                         const progress = c[5] ? Math.round((parseFloat(c[5].v) <= 1 ? parseFloat(c[5].v) * 100 : parseFloat(c[5].v))) : 0;
@@ -1016,10 +995,9 @@
                         });
                     });
 
-                   if (parsedTasks.length > 0) {
+                    if (parsedTasks.length > 0) {
                         this.tasks = parsedTasks;
                         
-                        // 【新增】匯入成功後重置自訂日期，讓起止時間根據最新任務自動重新計算
                         this.userCustomDates = false;
                         this.projStartDateStr = '';
                         this.projEndDateStr = '';
@@ -1085,7 +1063,6 @@
                     this.dom.ganttHeaderContainer.scrollLeft = this.dom.ganttBodyContainer.scrollLeft;
                 });
 
-                // Project Date Range Inputs change listener
                 if (this.dom.inputProjStart) {
                     this.dom.inputProjStart.onchange = (e) => {
                         const val = e.target.value;
@@ -1122,18 +1099,6 @@
                         localStorage.removeItem('gantt_proj_end');
                         this.render();
                         this.showToast("已自動抓取任務最小開始日與最大結束日！");
-                    };
-                }
-
-                if (this.dom.inputProjEnd) {
-                    this.dom.inputProjEnd.onchange = (e) => {
-                        const val = e.target.value;
-                        if (val) {
-                            this.projEndDateStr = val;
-                            localStorage.setItem('gantt_proj_end', val);
-                            this.render();
-                            this.showToast(`專案截止時間已更新為：${val}`);
-                        }
                     };
                 }
 
@@ -1218,10 +1183,10 @@
                 };
 
                 document.getElementById('btn-reset-demo').onclick = () => {
-                    this.tasks = JSON.parse(JSON.stringify(DEMO_TASKS));
+                    this.tasks = [];
                     this.saveState();
                     this.render();
-                    this.showToast("已重置為預設甘特圖範例資料");
+                    this.showToast("已清空列表");
                 };
 
                 document.getElementById('btn-print').onclick = () => {
@@ -1386,7 +1351,7 @@ function doPost(e) {
                 document.getElementById('modal-task-id').value = '';
                 document.getElementById('modal-task-name').value = '';
                 document.getElementById('modal-task-owner').value = '';
-                document.getElementById('modal-task-start').value = this.dom.inputProjStart ? this.dom.inputProjStart.value : "2026-08-01";
+                document.getElementById('modal-task-start').value = this.dom.inputProjStart ? this.dom.inputProjStart.value : this.formatDateISO(new Date());
                 document.getElementById('modal-task-duration').value = isMilestone ? 0 : 5;
                 document.getElementById('modal-task-progress').value = 0;
                 document.getElementById('modal-task-predecessor').value = '';
