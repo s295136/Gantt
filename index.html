@@ -941,28 +941,56 @@
                         return;
                     }
 
-                    const parsedTasks = [];
-                    rows.forEach((r, idx) => {
-                        if (!r.c) return;
-                        const c = r.c;
-                        const id = c[0] ? (parseInt(c[0].v) || idx + 1) : idx + 1;
-                        const name = c[1] ? String(c[1].v) : `Task ${id}`;
-                        const owner = c[2] ? String(c[2].v) : '';
-                        
-                        let startStr = "2025-07-27";
-                        if (c[3]) {
-                            if (typeof c[3].v === 'string' && c[3].v.startsWith('Date(')) {
-                                const dParts = c[3].v.match(/\d+/g);
-                                if (dParts && dParts.length >= 3) {
-                                    const d = new Date(dParts[0], dParts[1], dParts[2]);
-                                    startStr = this.formatDateISO(d);
-                                }
-                            } else if (c[3].f) {
-                                startStr = c[3].f.replace(/\//g, '-');
-                            } else {
-                                startStr = String(c[3].v);
-                            }
-                        }
+                    // 【新增】先掃描整個資料庫 D欄，找出真正的最小開始日期
+        let dbMinDate = null;
+        rows.forEach(r => {
+            if (!r || !r.c || !r.c[3]) return;
+            let rawDate = null;
+            const cell = r.c[3];
+            
+            if (typeof cell.v === 'string' && cell.v.startsWith('Date(')) {
+                const dParts = cell.v.match(/\d+/g);
+                if (dParts && dParts.length >= 3) {
+                    rawDate = new Date(dParts[0], dParts[1], dParts[2]);
+                }
+            } else if (cell.v) {
+                rawDate = this.parseDate(String(cell.f || cell.v).replace(/\//g, '-'));
+            }
+
+            if (rawDate && !isNaN(rawDate.getTime())) {
+                if (!dbMinDate || rawDate < dbMinDate) {
+                    dbMinDate = rawDate;
+                }
+            }
+        });
+
+        // 若有找到日期就以最小值為預設值，否則退回今日
+        const fallbackDefaultStart = dbMinDate ? this.formatDateISO(dbMinDate) : this.formatDateISO(new Date());
+
+        // 開始解析各筆任務
+        const parsedTasks = [];
+        rows.forEach((r, idx) => {
+            if (!r.c) return;
+            const c = r.c;
+            const id = c[0] ? (parseInt(c[0].v) || idx + 1) : idx + 1;
+            const name = c[1] ? String(c[1].v) : `Task ${id}`;
+            const owner = c[2] ? String(c[2].v) : '';
+
+            // 使用動態計算出的最小值作為預設日期
+            let startStr = fallbackDefaultStart;
+            if (c[3]) {
+                if (typeof c[3].v === 'string' && c[3].v.startsWith('Date(')) {
+                    const dParts = c[3].v.match(/\d+/g);
+                    if (dParts && dParts.length >= 3) {
+                        const d = new Date(dParts[0], dParts[1], dParts[2]);
+                        startStr = this.formatDateISO(d);
+                    }
+                } else if (c[3].f) {
+                    startStr = c[3].f.replace(/\//g, '-');
+                } else if (c[3].v) {
+                    startStr = String(c[3].v);
+                }
+            }
 
                         const duration = c[4] ? (parseInt(c[4].v) || 1) : 1;
                         const progress = c[5] ? Math.round((parseFloat(c[5].v) <= 1 ? parseFloat(c[5].v) * 100 : parseFloat(c[5].v))) : 0;
