@@ -450,9 +450,10 @@
                 
                 this.spreadsheetId = localStorage.getItem('gantt_gsheet_id') || '1v6AA-vdRwrecNBIqP5koWKHukYVYREbwuhzN0-F3Y98';
                 this.gasWebappUrl = (storedGasUrl && storedGasUrl.startsWith('http')) ? storedGasUrl : defaultGasUrl;
-                
-                this.projStartDateStr = localStorage.getItem('gantt_proj_start') || '';
-                this.projEndDateStr = localStorage.getItem('gantt_proj_end') || '';
+
+                // 【修改處】網頁開啟時不預載歷史自訂日期，確保以最新任務起止日為準
+                this.projStartDateStr = '';
+                this.projEndDateStr = '';
                 this.userCustomDates = false;
 
                 this.tasks = JSON.parse(localStorage.getItem('gantt_tasks_data')) || DEMO_TASKS;
@@ -884,9 +885,17 @@
 
                         if (Array.isArray(resData) && resData.length > 0) {
                             this.tasks = resData;
+
+                            // 【新增】匯入成功後重置自訂日期，讓起止時間根據最新任務自動重新計算
+                            this.userCustomDates = false;
+                            this.projStartDateStr = '';
+                            this.projEndDateStr = '';
+                            localStorage.removeItem('gantt_proj_start');
+                            localStorage.removeItem('gantt_proj_end');
+
                             this.saveState();
                             this.render();
-                            this.showToast(`成功經由 Web App 載入 ${resData.length} 筆任務資料！`);
+                            this.showToast(`成功經由 Web App 載入 ${resData.length} 筆任務與最新時程！`);
                         } else if (!isInitial) {
                             this.showToast("試算表尚無任務資料，可直接點擊「寫入/同步至 Google Sheet」初始化寫入資料。", "info");
                         }
@@ -979,11 +988,19 @@
                         });
                     });
 
-                    if (parsedTasks.length > 0) {
+                   if (parsedTasks.length > 0) {
                         this.tasks = parsedTasks;
+                        
+                        // 【新增】匯入成功後重置自訂日期，讓起止時間根據最新任務自動重新計算
+                        this.userCustomDates = false;
+                        this.projStartDateStr = '';
+                        this.projEndDateStr = '';
+                        localStorage.removeItem('gantt_proj_start');
+                        localStorage.removeItem('gantt_proj_end');
+
                         this.saveState();
                         this.render();
-                        this.showToast(`成功載入 ${parsedTasks.length} 筆任務資料！`);
+                        this.showToast(`成功載入 ${parsedTasks.length} 筆任務資料與最新時程！`);
                     }
                 };
 
