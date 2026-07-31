@@ -446,7 +446,7 @@
         class GanttApp {
             constructor() {
                 const storedGasUrl = localStorage.getItem('gantt_gas_url');
-                const defaultGasUrl = 'https://script.google.com/macros/s/AKfycbwtM8alwRGFUv6oVPhuMEXxyxxXKeS3DjwND1QLwggmqpwAn3fp4YuOyJjgZOkyNQKn/exec';
+                const defaultGasUrl = 'https://script.google.com/macros/s/AKfycbwVJJvvAnX6768WFY9-QY6vbDeGQnJM2rFFZEEdGr8zVJvpZFM3LBqSBWYNIVPnwp2O/exec';
                 
                 this.spreadsheetId = localStorage.getItem('gantt_gsheet_id') || '1v6AA-vdRwrecNBIqP5koWKHukYVYREbwuhzN0-F3Y98';
                 this.gasWebappUrl = (storedGasUrl && storedGasUrl.startsWith('http')) ? storedGasUrl : defaultGasUrl;
@@ -1003,7 +1003,7 @@
 
             async pushToGoogleSheet() {
                 let gasUrl = this.dom.inputGasUrl.value.trim();
-                const defaultGasUrl = 'https://script.google.com/macros/s/AKfycbwtM8alwRGFUv6oVPhuMEXxyxxXKeS3DjwND1QLwggmqpwAn3fp4YuOyJjgZOkyNQKn/exec';
+                const defaultGasUrl = 'https://script.google.com/macros/s/AKfycbwVJJvvAnX6768WFY9-QY6vbDeGQnJM2rFFZEEdGr8zVJvpZFM3LBqSBWYNIVPnwp2O/exec';
                 
                 if (!gasUrl || !gasUrl.startsWith('http')) {
                     gasUrl = defaultGasUrl;
