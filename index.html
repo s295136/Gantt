@@ -1,954 +1,976 @@
-// --- DATA STATE & INITIAL DEMO DATA ---
-const DEMO_TASKS = [
-    { id: 1, name: "Example 專案啟動與需求分析", owner: "張經理", start: "2026-08-01", duration: 60, progress: 60, color: "dark", parentId: null, expanded: true, isMilestone: false, predecessor: "", remark: "核心第一階段" },
-    { id: 2, name: "Example Task 1: 需求收集與訪談", owner: "李設計", start: "2026-08-01", duration: 20, progress: 80, color: "emerald", parentId: 1, expanded: true, isMilestone: false, predecessor: "", remark: "訪談各部門" },
-    { id: 3, name: "Example Task 2: 系統規格書 (SRS)", owner: "王架構", start: "2026-08-21", duration: 20, progress: 50, color: "blue", parentId: 1, expanded: true, isMilestone: false, predecessor: "2", remark: "規格定稿" },
-    { id: 4, name: "Example Task 3: 架構與 UI/UX 原型", owner: "陳工程", start: "2026-09-10", duration: 20, progress: 20, color: "purple", parentId: 1, expanded: true, isMilestone: false, predecessor: "3", remark: "Figma UI/UX" },
-    { id: 5, name: "Example Milestone: 需求階段簽核", owner: "張經理", start: "2026-09-30", duration: 0, progress: 0, color: "amber", parentId: 1, expanded: true, isMilestone: true, predecessor: "4", remark: "里程碑節點" },
-    { id: 6, name: "程式開發與 API 對接", owner: "開發團隊", start: "2026-10-01", duration: 180, progress: 10, color: "dark", parentId: null, expanded: true, isMilestone: false, predecessor: "5", remark: "核心開發 phase" },
-    { id: 7, name: "後端 Core API 開發", owner: "黃工程", start: "2026-10-01", duration: 90, progress: 20, color: "blue", parentId: 6, expanded: true, isMilestone: false, predecessor: "5", remark: "RESTful API" },
-    { id: 8, name: "前端 UI 畫面與連線", owner: "林工程", start: "2027-01-01", duration: 90, progress: 0, color: "blue", parentId: 6, expanded: true, isMilestone: false, predecessor: "7", remark: "React View" },
-    { id: 9, name: "系統整合測試與上線", owner: "張經理", start: "2027-04-01", duration: 120, progress: 0, color: "dark", parentId: null, expanded: true, isMilestone: false, predecessor: "6", remark: "驗收與上線" },
-    { id: 10, name: "UAT 驗收測試", owner: "QA 團隊", start: "2027-04-01", duration: 60, progress: 0, color: "emerald", parentId: 9, expanded: true, isMilestone: false, predecessor: "8", remark: "測試環境驗證" },
-    { id: 11, name: "正式部署與營運移交", owner: "DevOps", start: "2027-06-01", duration: 60, progress: 0, color: "purple", parentId: 9, expanded: true, isMilestone: false, predecessor: "10", remark: "正式上線" }
-];
+<script>
+    // --- DATA STATE & INITIAL DEMO DATA ---
+    const DEMO_TASKS = [
+        { id: 1, name: "Example 專案啟動與需求分析", owner: "張經理", start: "2026-08-01", duration: 60, progress: 60, color: "dark", parentId: null, expanded: true, isMilestone: false, predecessor: "", remark: "核心第一階段" },
+        { id: 2, name: "Example Task 1: 需求收集與訪談", owner: "李設計", start: "2026-08-01", duration: 20, progress: 80, color: "emerald", parentId: 1, expanded: true, isMilestone: false, predecessor: "", remark: "訪談各部門" },
+        { id: 3, name: "Example Task 2: 系統規格書 (SRS)", owner: "王架構", start: "2026-08-21", duration: 20, progress: 50, color: "blue", parentId: 1, expanded: true, isMilestone: false, predecessor: "2", remark: "規格定稿" },
+        { id: 4, name: "Example Task 3: 架構與 UI/UX 原型", owner: "陳工程", start: "2026-09-10", duration: 20, progress: 20, color: "purple", parentId: 1, expanded: true, isMilestone: false, predecessor: "3", remark: "Figma UI/UX" },
+        { id: 5, name: "Example Milestone: 需求階段簽核", owner: "張經理", start: "2026-09-30", duration: 0, progress: 0, color: "amber", parentId: 1, expanded: true, isMilestone: true, predecessor: "4", remark: "里程碑節點" },
+        { id: 6, name: "程式開發與 API 對接", owner: "開發團隊", start: "2026-10-01", duration: 180, progress: 10, color: "dark", parentId: null, expanded: true, isMilestone: false, predecessor: "5", remark: "核心開發 phase" },
+        { id: 7, name: "後端 Core API 開發", owner: "黃工程", start: "2026-10-01", duration: 90, progress: 20, color: "blue", parentId: 6, expanded: true, isMilestone: false, predecessor: "5", remark: "RESTful API" },
+        { id: 8, name: "前端 UI 畫面與連線", owner: "林工程", start: "2027-01-01", duration: 90, progress: 0, color: "blue", parentId: 6, expanded: true, isMilestone: false, predecessor: "7", remark: "React View" },
+        { id: 9, name: "系統整合測試與上線", owner: "張經理", start: "2027-04-01", duration: 120, progress: 0, color: "dark", parentId: null, expanded: true, isMilestone: false, predecessor: "6", remark: "驗收與上線" },
+        { id: 10, name: "UAT 驗收測試", owner: "QA 團隊", start: "2027-04-01", duration: 60, progress: 0, color: "emerald", parentId: 9, expanded: true, isMilestone: false, predecessor: "8", remark: "測試環境驗證" },
+        { id: 11, name: "正式部署與營運移交", owner: "DevOps", start: "2027-06-01", duration: 60, progress: 0, color: "purple", parentId: 9, expanded: true, isMilestone: false, predecessor: "10", remark: "正式上線" }
+    ];
 
-class GanttApp {
-    constructor() {
-        const storedGasUrl = localStorage.getItem('gantt_gas_url');
-        const defaultGasUrl = 'https://script.google.com/macros/s/AKfycbwVJJvvAnX6768WFY9-QY6vbDeGQnJM2rFFZEEdGr8zVJvpZFM3LBqSBWYNIVPnwp2O/exec';
-        
-        this.spreadsheetId = localStorage.getItem('gantt_gsheet_id') || '1v6AA-vdRwrecNBIqP5koWKHukYVYREbwuhzN0-F3Y98';
-        this.gasWebappUrl = (storedGasUrl && storedGasUrl.startsWith('http')) ? storedGasUrl : defaultGasUrl;
-        
-        // 預設不對日期進行強制手動鎖定
-        this.projStartDateStr = localStorage.getItem('gantt_proj_start') || '';
-        this.projEndDateStr = localStorage.getItem('gantt_proj_end') || '';
-        this.userCustomDates = false;
+    class GanttApp {
+        constructor() {
+            const storedGasUrl = localStorage.getItem('gantt_gas_url');
+            const defaultGasUrl = 'https://script.google.com/macros/s/AKfycbwVJJvvAnX6768WFY9-QY6vbDeGQnJM2rFFZEEdGr8zVJvpZFM3LBqSBWYNIVPnwp2O/exec';
+            
+            this.spreadsheetId = localStorage.getItem('gantt_gsheet_id') || '1v6AA-vdRwrecNBIqP5koWKHukYVYREbwuhzN0-F3Y98';
+            this.gasWebappUrl = (storedGasUrl && storedGasUrl.startsWith('http')) ? storedGasUrl : defaultGasUrl;
+            
+            // 預設將自訂日期鎖定設為 false，清空手動記錄，確保每次讀取以資料為準
+            this.projStartDateStr = '';
+            this.projEndDateStr = '';
+            this.userCustomDates = false;
 
-        this.tasks = JSON.parse(localStorage.getItem('gantt_tasks_data')) || DEMO_TASKS;
-        this.viewScale = 'day';
-        this.cellWidth = 36;
-        this.rowHeight = 40;
-        this.searchTerm = '';
-        this.startDate = new Date("2026-08-01");
-        this.totalDays = 365;
+            this.tasks = JSON.parse(localStorage.getItem('gantt_tasks_data')) || DEMO_TASKS;
+            this.viewScale = 'day'; // 'day', 'week', 'month'
+            this.cellWidth = 36;
+            this.rowHeight = 40;
+            this.searchTerm = '';
+            this.startDate = new Date("2026-08-01");
+            this.totalDays = 365;
 
-        this.initDOM();
-        this.calculateProjectScope();
-        this.bindEvents();
-        this.render();
+            this.initDOM();
+            this.calculateProjectScope();
+            this.bindEvents();
+            this.render();
 
-        // 頁面開啟時，自動從 Google Sheet 載入最新任務資料並重新計算起止時間
-        if (this.gasWebappUrl || this.spreadsheetId) {
-            this.fetchFromGoogleSheet(true);
+            // 頁面開啟時自動載入 Google Sheet 資料
+            if (this.gasWebappUrl || this.spreadsheetId) {
+                this.fetchFromGoogleSheet(true);
+            }
         }
-    }
 
-    initDOM() {
-        this.dom = {
-            leftPane: document.getElementById('left-pane'),
-            rightPane: document.getElementById('right-pane'),
-            taskTableBody: document.getElementById('task-table-body'),
-            timelineMonthHeader: document.getElementById('timeline-month-header'),
-            timelineDayHeader: document.getElementById('timeline-day-header'),
-            ganttBgGrid: document.getElementById('gantt-bg-grid'),
-            ganttBarsContainer: document.getElementById('gantt-bars-container'),
-            ganttHeaderContainer: document.getElementById('gantt-header-container'),
-            ganttBodyContainer: document.getElementById('gantt-body-container'),
-            svgLayer: document.getElementById('gantt-svg-layer'),
-            modal: document.getElementById('task-modal'),
-            taskForm: document.getElementById('task-form'),
-            divider: document.getElementById('drag-divider'),
-            kpiTotal: document.getElementById('kpi-total-tasks'),
-            kpiProgressBar: document.getElementById('kpi-progress-bar'),
-            kpiProgressText: document.getElementById('kpi-progress-text'),
-            inputProjStart: document.getElementById('input-proj-start'),
-            inputProjEnd: document.getElementById('input-proj-end'),
-            gsheetModal: document.getElementById('gsheet-modal'),
-            inputGsheetId: document.getElementById('input-gsheet-id'),
-            inputGasUrl: document.getElementById('input-gas-url'),
-        };
-    }
+        initDOM() {
+            this.dom = {
+                leftPane: document.getElementById('left-pane'),
+                rightPane: document.getElementById('right-pane'),
+                taskTableBody: document.getElementById('task-table-body'),
+                timelineMonthHeader: document.getElementById('timeline-month-header'),
+                timelineDayHeader: document.getElementById('timeline-day-header'),
+                ganttBgGrid: document.getElementById('gantt-bg-grid'),
+                ganttBarsContainer: document.getElementById('gantt-bars-container'),
+                ganttHeaderContainer: document.getElementById('gantt-header-container'),
+                ganttBodyContainer: document.getElementById('gantt-body-container'),
+                svgLayer: document.getElementById('gantt-svg-layer'),
+                modal: document.getElementById('task-modal'),
+                taskForm: document.getElementById('task-form'),
+                divider: document.getElementById('drag-divider'),
+                kpiTotal: document.getElementById('kpi-total-tasks'),
+                kpiProgressBar: document.getElementById('kpi-progress-bar'),
+                kpiProgressText: document.getElementById('kpi-progress-text'),
+                inputProjStart: document.getElementById('input-proj-start'),
+                inputProjEnd: document.getElementById('input-proj-end'),
+                gsheetModal: document.getElementById('gsheet-modal'),
+                inputGsheetId: document.getElementById('input-gsheet-id'),
+                inputGasUrl: document.getElementById('input-gas-url'),
+            };
+        }
 
-    calculateProjectScope() {
-        let minStart = null;
-        let maxEnd = null;
+        calculateProjectScope() {
+            let minStart = null;
+            let maxEnd = null;
 
-        if (this.tasks && this.tasks.length > 0) {
+            if (this.tasks && this.tasks.length > 0) {
+                this.tasks.forEach(t => {
+                    if (t.start) {
+                        const st = this.parseDate(t.start);
+                        if (!isNaN(st.getTime())) {
+                            if (!minStart || st < minStart) minStart = st;
+                            const dur = parseInt(t.duration) || 1;
+                            const end = this.addDays(st, Math.max(1, dur) - 1);
+                            if (!maxEnd || end > maxEnd) maxEnd = end;
+                        }
+                    }
+                });
+            }
+
+            let pStart = minStart;
+            let pEnd = maxEnd;
+
+            // 只有當使用者在介面上明確手動改過日期時才使用 custom 覆蓋
+            if (this.userCustomDates && this.projStartDateStr && this.projEndDateStr) {
+                const customStart = this.parseDate(this.projStartDateStr);
+                const customEnd = this.parseDate(this.projEndDateStr);
+                if (!isNaN(customStart.getTime())) pStart = customStart;
+                if (!isNaN(customEnd.getTime())) pEnd = customEnd;
+            }
+
+            if (!pStart) pStart = new Date("2026-08-01");
+            if (!pEnd) pEnd = new Date("2027-07-31");
+
+            if (pEnd < pStart) {
+                pEnd = this.addDays(pStart, 30);
+            }
+
+            this.startDate = pStart;
+            const diffTime = Math.abs(pEnd - pStart);
+            this.totalDays = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1);
+
+            // 更新專案起止時間選單 HTML Input 內容
+            if (this.dom.inputProjStart) this.dom.inputProjStart.value = this.formatDateISO(pStart);
+            if (this.dom.inputProjEnd) this.dom.inputProjEnd.value = this.formatDateISO(pEnd);
+        }
+
+        updateKPIs() {
+            if (!this.dom.kpiTotal) return;
+            this.dom.kpiTotal.textContent = this.tasks.length;
+
+            let totalProgressSum = 0;
             this.tasks.forEach(t => {
-                if (t.start) {
-                    const st = this.parseDate(t.start);
-                    if (!isNaN(st.getTime())) {
-                        if (!minStart || st < minStart) minStart = st;
-                        const dur = parseInt(t.duration) || 1;
-                        const end = this.addDays(st, Math.max(1, dur) - 1);
-                        if (!maxEnd || end > maxEnd) maxEnd = end;
+                totalProgressSum += (parseInt(t.progress) || 0);
+            });
+
+            const avgProgress = this.tasks.length ? Math.round(totalProgressSum / this.tasks.length) : 0;
+            this.dom.kpiProgressBar.style.width = `${avgProgress}%`;
+            this.dom.kpiProgressText.textContent = `${avgProgress}%`;
+        }
+
+        formatDateISO(date) {
+            if (!(date instanceof Date) || isNaN(date)) return "2026-08-01";
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        parseDate(dateStr) {
+            if (!dateStr) return new Date("2026-08-01");
+            const parts = String(dateStr).split('-');
+            if (parts.length === 3) {
+                return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+            }
+            return new Date(dateStr);
+        }
+
+        addDays(date, days) {
+            const result = new Date(date);
+            result.setDate(result.getDate() + parseInt(days));
+            return result;
+        }
+
+        diffDays(d1, d2) {
+            const timeDiff = d1.getTime() - d2.getTime();
+            return Math.round(timeDiff / (1000 * 3600 * 24));
+        }
+
+        getVisibleTasks() {
+            return this.tasks.filter(t => {
+                if (this.searchTerm) {
+                    const term = this.searchTerm.toLowerCase();
+                    const matchName = t.name.toLowerCase().includes(term);
+                    const matchOwner = (t.owner || '').toLowerCase().includes(term);
+                    if (!matchName && !matchOwner) return false;
+                }
+
+                if (t.parentId !== null) {
+                    const parent = this.tasks.find(p => p.id === t.parentId);
+                    if (parent && parent.expanded === false) {
+                        return false;
                     }
                 }
+                return true;
             });
         }
 
-        let pStart = minStart;
-        let pEnd = maxEnd;
+        render() {
+            this.calculateProjectScope();
+            this.updateKPIs();
+            const visibleTasks = this.getVisibleTasks();
 
-        // 若使用者在介面上手動修改日期，才套用自訂範圍
-        if (this.userCustomDates && this.projStartDateStr && this.projEndDateStr) {
-            const customStart = this.parseDate(this.projStartDateStr);
-            const customEnd = this.parseDate(this.projEndDateStr);
-            if (!isNaN(customStart.getTime())) pStart = customStart;
-            if (!isNaN(customEnd.getTime())) pEnd = customEnd;
+            this.renderTable(visibleTasks);
+            this.renderTimelineHeaders();
+            this.renderGanttBars(visibleTasks);
+            this.renderDependencies(visibleTasks);
         }
 
-        if (!pStart) pStart = new Date("2026-08-01");
-        if (!pEnd) pEnd = new Date("2027-07-31");
+        renderTable(tasks) {
+            this.dom.taskTableBody.innerHTML = '';
 
-        if (pEnd < pStart) {
-            pEnd = this.addDays(pStart, 30);
-        }
-
-        this.startDate = pStart;
-        const diffTime = Math.abs(pEnd - pStart);
-        this.totalDays = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1);
-
-        // 更新頂部 KPI 的專案日期 Input 數值
-        if (this.dom.inputProjStart) this.dom.inputProjStart.value = this.formatDateISO(pStart);
-        if (this.dom.inputProjEnd) this.dom.inputProjEnd.value = this.formatDateISO(pEnd);
-    }
-
-    updateKPIs() {
-        if (!this.dom.kpiTotal) return;
-        this.dom.kpiTotal.textContent = this.tasks.length;
-
-        let totalProgressSum = 0;
-        this.tasks.forEach(t => {
-            totalProgressSum += (parseInt(t.progress) || 0);
-        });
-
-        const avgProgress = this.tasks.length ? Math.round(totalProgressSum / this.tasks.length) : 0;
-        this.dom.kpiProgressBar.style.width = `${avgProgress}%`;
-        this.dom.kpiProgressText.textContent = `${avgProgress}%`;
-    }
-
-    formatDateISO(date) {
-        if (!(date instanceof Date) || isNaN(date)) return "2026-08-01";
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-    }
-
-    parseDate(dateStr) {
-        if (!dateStr) return new Date("2026-08-01");
-        const parts = String(dateStr).split('-');
-        if (parts.length === 3) {
-            return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-        }
-        return new Date(dateStr);
-    }
-
-    addDays(date, days) {
-        const result = new Date(date);
-        result.setDate(result.getDate() + parseInt(days));
-        return result;
-    }
-
-    diffDays(d1, d2) {
-        const timeDiff = d1.getTime() - d2.getTime();
-        return Math.round(timeDiff / (1000 * 3600 * 24));
-    }
-
-    getVisibleTasks() {
-        return this.tasks.filter(t => {
-            if (this.searchTerm) {
-                const term = this.searchTerm.toLowerCase();
-                const matchName = t.name.toLowerCase().includes(term);
-                const matchOwner = (t.owner || '').toLowerCase().includes(term);
-                if (!matchName && !matchOwner) return false;
-            }
-
-            if (t.parentId !== null) {
-                const parent = this.tasks.find(p => p.id === t.parentId);
-                if (parent && parent.expanded === false) {
-                    return false;
-                }
-            }
-            return true;
-        });
-    }
-
-    render() {
-        this.calculateProjectScope();
-        this.updateKPIs();
-        const visibleTasks = this.getVisibleTasks();
-
-        this.renderTable(visibleTasks);
-        this.renderTimelineHeaders();
-        this.renderGanttBars(visibleTasks);
-        this.renderDependencies(visibleTasks);
-    }
-
-    renderTable(tasks) {
-        this.dom.taskTableBody.innerHTML = '';
-
-        tasks.forEach(t => {
-            const isParent = t.parentId === null;
-            const endDateStr = this.formatDateISO(this.addDays(this.parseDate(t.start), (t.duration || 1) - 1));
-
-            const row = document.createElement('div');
-            row.className = `flex text-xs h-[40px] items-center hover:bg-slate-50 transition-colors ${
-                isParent ? 'bg-slate-100/70 font-semibold' : ''
-            }`;
-            row.dataset.id = t.id;
-
-            row.innerHTML = `
-                <div class="w-10 text-center shrink-0 border-r border-slate-200 text-slate-500 font-mono text-[11px]">${t.id}</div>
-                <div class="flex-1 min-w-[140px] px-2 border-r border-slate-200 flex items-center space-x-1 overflow-hidden">
-                    ${isParent ? `
-                        <button class="btn-toggle-expand w-4 h-4 text-slate-500 hover:text-slate-800 shrink-0" data-id="${t.id}">
-                            <i class="fa-solid fa-chevron-${t.expanded ? 'down' : 'right'}"></i>
-                        </button>
-                    ` : '<span class="w-4 shrink-0"></span>'}
-                    <span class="truncate cursor-pointer hover:text-brand-600 font-medium btn-locate-task" data-id="${t.id}" title="點擊定位至甘特圖：${t.name}">${t.name}</span>
-                </div>
-                <div class="w-20 px-1 border-r border-slate-200 text-center truncate text-slate-600">${t.owner || '-'}</div>
-                <div class="w-24 px-1 border-r border-slate-200 text-center">
-                    <input type="date" value="${t.start}" data-field="start" data-id="${t.id}" class="tbl-input w-full text-center bg-transparent focus:bg-white border-0 focus:ring-1 focus:ring-brand-500 rounded text-xs px-0 py-0.5">
-                </div>
-                <div class="w-16 px-1 border-r border-slate-200 text-center">
-                    <input type="number" min="0" value="${t.duration}" data-field="duration" data-id="${t.id}" class="tbl-input w-20 text-center bg-transparent focus:bg-white border-0 focus:ring-1 focus:ring-brand-500 rounded text-xs px-0 py-0.5 font-mono">
-                </div>
-                <div class="w-24 px-1 border-r border-slate-200 text-center text-slate-500 text-[11px] font-mono">${endDateStr}</div>
-                <div class="w-16 px-1 border-r border-slate-200 text-center">
-                    <input type="number" min="0" max="100" value="${t.progress}" data-field="progress" data-id="${t.id}" class="tbl-input w-20 text-center bg-transparent focus:bg-white border-0 focus:ring-1 focus:ring-brand-500 rounded text-xs px-0 py-0.5 font-mono">
-                </div>
-                <div class="w-14 px-1 text-center flex items-center justify-center space-x-1">
-                    <button class="btn-edit-modal text-slate-400 hover:text-brand-600 p-1" data-id="${t.id}" title="編輯細節">
-                        <i class="fa-solid fa-pen"></i>
-                    </button>
-                </div>
-            `;
-
-            this.dom.taskTableBody.appendChild(row);
-        });
-
-        this.bindInlineTableEvents();
-    }
-
-    bindInlineTableEvents() {
-        this.dom.taskTableBody.querySelectorAll('.tbl-input').forEach(input => {
-            input.onchange = (e) => {
-                const id = parseInt(e.target.dataset.id);
-                const field = e.target.dataset.field;
-                let val = e.target.value;
-
-                if (field === 'duration' || field === 'progress') {
-                    val = parseInt(val) || 0;
-                }
-
-                this.updateTaskField(id, field, val);
-            };
-        });
-
-        this.dom.taskTableBody.querySelectorAll('.btn-edit-modal').forEach(btn => {
-            btn.onclick = () => {
-                const id = parseInt(btn.dataset.id);
-                this.openEditModal(id);
-            };
-        });
-
-        this.dom.taskTableBody.querySelectorAll('.btn-locate-task').forEach(span => {
-            span.onclick = () => {
-                const id = parseInt(span.dataset.id);
-                const task = this.tasks.find(t => t.id === id);
-                if (task && task.start) {
-                    const st = this.parseDate(task.start);
-                    const diffDays = this.diffDays(st, this.startDate);
-                    if (diffDays >= 0) {
-                        this.dom.ganttBodyContainer.scrollLeft = Math.max(0, (diffDays - 1) * this.cellWidth);
-                        this.showToast(`已定位至任務：${task.name}`);
-                    }
-                }
-            };
-        });
-    }
-
-    renderTimelineHeaders() {
-        this.dom.timelineMonthHeader.innerHTML = '';
-        this.dom.timelineDayHeader.innerHTML = '';
-
-        const totalWidth = this.totalDays * this.cellWidth;
-        this.dom.timelineMonthHeader.style.width = `${totalWidth}px`;
-        this.dom.timelineDayHeader.style.width = `${totalWidth}px`;
-        this.dom.ganttBgGrid.style.width = `${totalWidth}px`;
-
-        const todayStr = this.formatDateISO(new Date());
-
-        let currentMonth = '';
-        let currentMonthWidth = 0;
-        let currentMonthDiv = null;
-
-        for (let i = 0; i < this.totalDays; i++) {
-            const d = this.addDays(this.startDate, i);
-            const monthStr = `${d.getFullYear()}年${d.getMonth() + 1}月`;
-            const dayNum = d.getDate();
-            const isWeekend = d.getDay() === 0 || d.getDay() === 6;
-            const isToday = this.formatDateISO(d) === todayStr;
-
-            if (monthStr !== currentMonth) {
-                currentMonth = monthStr;
-                currentMonthDiv = document.createElement('div');
-                currentMonthDiv.className = 'border-r border-slate-300 px-2 flex items-center font-bold text-slate-700 truncate';
-                currentMonthDiv.textContent = monthStr;
-                this.dom.timelineMonthHeader.appendChild(currentMonthDiv);
-                currentMonthWidth = 0;
-            }
-            currentMonthWidth += this.cellWidth;
-            currentMonthDiv.style.width = `${currentMonthWidth}px`;
-
-            const dayCell = document.createElement('div');
-            dayCell.style.width = `${this.cellWidth}px`;
-            dayCell.className = `shrink-0 text-center border-r border-slate-200 flex items-center justify-center font-semibold text-[10px] ${
-                isToday ? 'bg-amber-200 text-amber-900 font-bold' : isWeekend ? 'bg-slate-200/80 text-slate-500' : 'text-slate-600'
-            }`;
-            dayCell.textContent = dayNum;
-            this.dom.timelineDayHeader.appendChild(dayCell);
-        }
-
-        this.dom.ganttBgGrid.innerHTML = '';
-        for (let i = 0; i < this.totalDays; i++) {
-            const d = this.addDays(this.startDate, i);
-            const isWeekend = d.getDay() === 0 || d.getDay() === 6;
-            const isToday = this.formatDateISO(d) === todayStr;
-
-            const gridCol = document.createElement('div');
-            gridCol.style.left = `${i * this.cellWidth}px`;
-            gridCol.style.width = `${this.cellWidth}px`;
-            gridCol.className = `absolute top-0 bottom-0 border-r border-slate-200/60 ${
-                isToday ? 'gantt-today' : isWeekend ? 'gantt-weekend' : ''
-            }`;
-            this.dom.ganttBgGrid.appendChild(gridCol);
-        }
-    }
-
-    renderGanttBars(tasks) {
-        this.dom.ganttBarsContainer.innerHTML = '';
-        const totalHeight = Math.max(tasks.length * this.rowHeight, 400);
-        
-        this.dom.ganttBarsContainer.style.height = `${totalHeight}px`;
-        this.dom.ganttBgGrid.style.height = `${totalHeight}px`;
-        this.dom.svgLayer.style.height = `${totalHeight}px`;
-
-        tasks.forEach(t => {
-            const row = document.createElement('div');
-            row.className = 'relative flex items-center h-[40px] border-b border-slate-200/60';
-            row.style.width = `${this.totalDays * this.cellWidth}px`;
-
-            const st = this.parseDate(t.start);
-            const offsetDays = this.diffDays(st, this.startDate);
-            const leftPx = offsetDays * this.cellWidth;
-            const widthPx = Math.max(12, (t.duration || 0) * this.cellWidth);
-
-            if (t.isMilestone || t.duration === 0) {
-                const diamond = document.createElement('div');
-                diamond.className = 'absolute transform rotate-45 bg-amber-500 border-2 border-amber-600 w-4 h-4 shadow cursor-pointer transition-transform hover:scale-125 z-20';
-                diamond.style.left = `${leftPx + (this.cellWidth / 2) - 8}px`;
-                diamond.title = `${t.name} (里程碑: ${t.start})`;
-                diamond.onclick = () => this.openEditModal(t.id);
-                row.appendChild(diamond);
-            } else {
-                const bar = document.createElement('div');
+            tasks.forEach(t => {
                 const isParent = t.parentId === null;
-                
-                let colorClass = 'gantt-bar-normal';
-                if (isParent) colorClass = 'gantt-bar-parent';
-                else if (t.color === 'red' || t.color === 'rose') colorClass = 'gantt-bar-red';
-                else if (t.color === 'emerald') colorClass = 'gantt-bar-emerald';
-                else if (t.color === 'purple') colorClass = 'gantt-bar-purple';
-                else if (t.color === 'amber') colorClass = 'gantt-bar-amber';
+                const endDateStr = this.formatDateISO(this.addDays(this.parseDate(t.start), (t.duration || 1) - 1));
 
-                bar.className = `absolute h-6 rounded-md shadow-sm ${colorClass} text-white text-[10px] flex items-center overflow-hidden cursor-pointer group transition-shadow hover:shadow-md z-10`;
-                bar.style.left = `${leftPx}px`;
-                bar.style.width = `${widthPx}px`;
-                bar.dataset.id = t.id;
+                const row = document.createElement('div');
+                row.className = `flex text-xs h-[40px] items-center hover:bg-slate-50 transition-colors ${
+                    isParent ? 'bg-slate-100/70 font-semibold' : ''
+                }`;
+                row.dataset.id = t.id;
 
-                const progressFill = document.createElement('div');
-                progressFill.className = 'h-full bg-black/25 transition-all duration-300';
-                progressFill.style.width = `${t.progress}%`;
-                bar.appendChild(progressFill);
+                row.innerHTML = `
+                    <div class="w-10 text-center shrink-0 border-r border-slate-200 text-slate-500 font-mono text-[11px]">${t.id}</div>
+                    <div class="flex-1 min-w-[140px] px-2 border-r border-slate-200 flex items-center space-x-1 overflow-hidden">
+                        ${isParent ? `
+                            <button class="btn-toggle-expand w-4 h-4 text-slate-500 hover:text-slate-800 shrink-0" data-id="${t.id}">
+                                <i class="fa-solid fa-chevron-${t.expanded ? 'down' : 'right'}"></i>
+                            </button>
+                        ` : '<span class="w-4 shrink-0"></span>'}
+                        <span class="truncate cursor-pointer hover:text-brand-600 font-medium btn-locate-task" data-id="${t.id}" title="點擊定位至甘特圖：${t.name}">${t.name}</span>
+                    </div>
+                    <div class="w-20 px-1 border-r border-slate-200 text-center truncate text-slate-600">${t.owner || '-'}</div>
+                    <div class="w-24 px-1 border-r border-slate-200 text-center">
+                        <input type="date" value="${t.start}" data-field="start" data-id="${t.id}" class="tbl-input w-full text-center bg-transparent focus:bg-white border-0 focus:ring-1 focus:ring-brand-500 rounded text-xs px-0 py-0.5">
+                    </div>
+                    <div class="w-16 px-1 border-r border-slate-200 text-center">
+                        <input type="number" min="0" value="${t.duration}" data-field="duration" data-id="${t.id}" class="tbl-input w-20 text-center bg-transparent focus:bg-white border-0 focus:ring-1 focus:ring-brand-500 rounded text-xs px-0 py-0.5 font-mono">
+                    </div>
+                    <div class="w-24 px-1 border-r border-slate-200 text-center text-slate-500 text-[11px] font-mono">${endDateStr}</div>
+                    <div class="w-16 px-1 border-r border-slate-200 text-center">
+                        <input type="number" min="0" max="100" value="${t.progress}" data-field="progress" data-id="${t.id}" class="tbl-input w-20 text-center bg-transparent focus:bg-white border-0 focus:ring-1 focus:ring-brand-500 rounded text-xs px-0 py-0.5 font-mono">
+                    </div>
+                    <div class="w-14 px-1 text-center flex items-center justify-center space-x-1">
+                        <button class="btn-edit-modal text-slate-400 hover:text-brand-600 p-1" data-id="${t.id}" title="編輯細節">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                    </div>
+                `;
 
-                const label = document.createElement('span');
-                label.className = 'absolute left-2 font-medium truncate pointer-events-none drop-shadow-sm pr-2';
-                label.textContent = `${t.name} (${t.progress}%)`;
-                bar.appendChild(label);
+                this.dom.taskTableBody.appendChild(row);
+            });
 
-                bar.onclick = () => this.openEditModal(t.id);
-                row.appendChild(bar);
+            this.bindInlineTableEvents();
+        }
+
+        bindInlineTableEvents() {
+            this.dom.taskTableBody.querySelectorAll('.tbl-input').forEach(input => {
+                input.onchange = (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    const field = e.target.dataset.field;
+                    let val = e.target.value;
+
+                    if (field === 'duration' || field === 'progress') {
+                        val = parseInt(val) || 0;
+                    }
+
+                    this.updateTaskField(id, field, val);
+                };
+            });
+
+            this.dom.taskTableBody.querySelectorAll('.btn-edit-modal').forEach(btn => {
+                btn.onclick = () => {
+                    const id = parseInt(btn.dataset.id);
+                    this.openEditModal(id);
+                };
+            });
+
+            this.dom.taskTableBody.querySelectorAll('.btn-locate-task').forEach(span => {
+                span.onclick = () => {
+                    const id = parseInt(span.dataset.id);
+                    const task = this.tasks.find(t => t.id === id);
+                    if (task && task.start) {
+                        const st = this.parseDate(task.start);
+                        const diffDays = this.diffDays(st, this.startDate);
+                        if (diffDays >= 0) {
+                            this.dom.ganttBodyContainer.scrollLeft = Math.max(0, (diffDays - 1) * this.cellWidth);
+                            this.showToast(`已定位至任務：${task.name}`);
+                        }
+                    }
+                };
+            });
+        }
+
+        renderTimelineHeaders() {
+            this.dom.timelineMonthHeader.innerHTML = '';
+            this.dom.timelineDayHeader.innerHTML = '';
+
+            const totalWidth = this.totalDays * this.cellWidth;
+            this.dom.timelineMonthHeader.style.width = `${totalWidth}px`;
+            this.dom.timelineDayHeader.style.width = `${totalWidth}px`;
+            this.dom.ganttBgGrid.style.width = `${totalWidth}px`;
+
+            const todayStr = this.formatDateISO(new Date());
+
+            let currentMonth = '';
+            let currentMonthWidth = 0;
+            let currentMonthDiv = null;
+
+            for (let i = 0; i < this.totalDays; i++) {
+                const d = this.addDays(this.startDate, i);
+                const monthStr = `${d.getFullYear()}年${d.getMonth() + 1}月`;
+                const dayNum = d.getDate();
+                const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+                const isToday = this.formatDateISO(d) === todayStr;
+
+                if (monthStr !== currentMonth) {
+                    currentMonth = monthStr;
+                    currentMonthDiv = document.createElement('div');
+                    currentMonthDiv.className = 'border-r border-slate-300 px-2 flex items-center font-bold text-slate-700 truncate';
+                    currentMonthDiv.textContent = monthStr;
+                    this.dom.timelineMonthHeader.appendChild(currentMonthDiv);
+                    currentMonthWidth = 0;
+                }
+                currentMonthWidth += this.cellWidth;
+                currentMonthDiv.style.width = `${currentMonthWidth}px`;
+
+                const dayCell = document.createElement('div');
+                dayCell.style.width = `${this.cellWidth}px`;
+                dayCell.className = `shrink-0 text-center border-r border-slate-200 flex items-center justify-center font-semibold text-[10px] ${
+                    isToday ? 'bg-amber-200 text-amber-900 font-bold' : isWeekend ? 'bg-slate-200/80 text-slate-500' : 'text-slate-600'
+                }`;
+                dayCell.textContent = dayNum;
+                this.dom.timelineDayHeader.appendChild(dayCell);
             }
 
-            this.dom.ganttBarsContainer.appendChild(row);
-        });
-    }
+            this.dom.ganttBgGrid.innerHTML = '';
+            for (let i = 0; i < this.totalDays; i++) {
+                const d = this.addDays(this.startDate, i);
+                const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+                const isToday = this.formatDateISO(d) === todayStr;
 
-    renderDependencies(tasks) {
-        this.dom.svgLayer.innerHTML = '<defs><marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" /></marker></defs>';
+                const gridCol = document.createElement('div');
+                gridCol.style.left = `${i * this.cellWidth}px`;
+                gridCol.style.width = `${this.cellWidth}px`;
+                gridCol.className = `absolute top-0 bottom-0 border-r border-slate-200/60 ${
+                    isToday ? 'gantt-today' : isWeekend ? 'gantt-weekend' : ''
+                }`;
+                this.dom.ganttBgGrid.appendChild(gridCol);
+            }
+        }
 
-        tasks.forEach((t, targetIdx) => {
-            if (!t.predecessor) return;
+        renderGanttBars(tasks) {
+            this.dom.ganttBarsContainer.innerHTML = '';
+            const totalHeight = Math.max(tasks.length * this.rowHeight, 400);
+            
+            this.dom.ganttBarsContainer.style.height = `${totalHeight}px`;
+            this.dom.ganttBgGrid.style.height = `${totalHeight}px`;
+            this.dom.svgLayer.style.height = `${totalHeight}px`;
 
-            const predIds = String(t.predecessor).split(',').map(s => parseInt(s.trim()));
-            predIds.forEach(predId => {
-                const predTask = tasks.find(p => p.id === predId);
-                if (!predTask) return;
+            tasks.forEach(t => {
+                const row = document.createElement('div');
+                row.className = 'relative flex items-center h-[40px] border-b border-slate-200/60';
+                row.style.width = `${this.totalDays * this.cellWidth}px`;
 
-                const predIdx = tasks.findIndex(p => p.id === predId);
-                if (predIdx === -1) return;
+                const st = this.parseDate(t.start);
+                const offsetDays = this.diffDays(st, this.startDate);
+                const leftPx = offsetDays * this.cellWidth;
+                const widthPx = Math.max(12, (t.duration || 0) * this.cellWidth);
 
-                const pStart = this.parseDate(predTask.start);
-                const pOffset = this.diffDays(pStart, this.startDate);
-                const x1 = (pOffset + (predTask.duration || 1)) * this.cellWidth;
-                const y1 = (predIdx * this.rowHeight) + (this.rowHeight / 2);
+                if (t.isMilestone || t.duration === 0) {
+                    const diamond = document.createElement('div');
+                    diamond.className = 'absolute transform rotate-45 bg-amber-500 border-2 border-amber-600 w-4 h-4 shadow cursor-pointer transition-transform hover:scale-125 z-20';
+                    diamond.style.left = `${leftPx + (this.cellWidth / 2) - 8}px`;
+                    diamond.title = `${t.name} (里程碑: ${t.start})`;
+                    diamond.onclick = () => this.openEditModal(t.id);
+                    row.appendChild(diamond);
+                } else {
+                    const bar = document.createElement('div');
+                    const isParent = t.parentId === null;
+                    
+                    let colorClass = 'gantt-bar-normal';
+                    if (isParent) colorClass = 'gantt-bar-parent';
+                    else if (t.color === 'red' || t.color === 'rose') colorClass = 'gantt-bar-red';
+                    else if (t.color === 'emerald') colorClass = 'gantt-bar-emerald';
+                    else if (t.color === 'purple') colorClass = 'gantt-bar-purple';
+                    else if (t.color === 'amber') colorClass = 'gantt-bar-amber';
 
-                const tStart = this.parseDate(t.start);
-                const tOffset = this.diffDays(tStart, this.startDate);
-                const x2 = tOffset * this.cellWidth;
-                const y2 = (targetIdx * this.rowHeight) + (this.rowHeight / 2);
+                    bar.className = `absolute h-6 rounded-md shadow-sm ${colorClass} text-white text-[10px] flex items-center overflow-hidden cursor-pointer group transition-shadow hover:shadow-md z-10`;
+                    bar.style.left = `${leftPx}px`;
+                    bar.style.width = `${widthPx}px`;
+                    bar.dataset.id = t.id;
 
-                const midX = x1 + 10;
-                const pathD = `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`;
+                    const progressFill = document.createElement('div');
+                    progressFill.className = 'h-full bg-black/25 transition-all duration-300';
+                    progressFill.style.width = `${t.progress}%`;
+                    bar.appendChild(progressFill);
 
-                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                path.setAttribute('d', pathD);
-                path.setAttribute('stroke', '#64748b');
-                path.setAttribute('stroke-width', '1.5');
-                path.setAttribute('fill', 'none');
-                path.setAttribute('marker-end', 'url(#arrow)');
-                path.setAttribute('stroke-dasharray', '3,3');
+                    const label = document.createElement('span');
+                    label.className = 'absolute left-2 font-medium truncate pointer-events-none drop-shadow-sm pr-2';
+                    label.textContent = `${t.name} (${t.progress}%)`;
+                    bar.appendChild(label);
 
-                this.dom.svgLayer.appendChild(path);
+                    bar.onclick = () => this.openEditModal(t.id);
+                    row.appendChild(bar);
+                }
+
+                this.dom.ganttBarsContainer.appendChild(row);
             });
-        });
-    }
+        }
 
-    fetchFromGoogleSheet(isInitial = false) {
-        const gasUrl = this.dom.inputGasUrl.value.trim() || this.gasWebappUrl;
-        const sheetId = this.dom.inputGsheetId.value.trim() || this.spreadsheetId;
+        renderDependencies(tasks) {
+            this.dom.svgLayer.innerHTML = '<defs><marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" /></marker></defs>';
 
-        if (gasUrl) {
-            const callbackName = 'ganttGasCallback_' + Date.now();
-            const oldScript = document.getElementById('gas-jsonp-script');
+            tasks.forEach((t, targetIdx) => {
+                if (!t.predecessor) return;
+
+                const predIds = String(t.predecessor).split(',').map(s => parseInt(s.trim()));
+                predIds.forEach(predId => {
+                    const predTask = tasks.find(p => p.id === predId);
+                    if (!predTask) return;
+
+                    const predIdx = tasks.findIndex(p => p.id === predId);
+                    if (predIdx === -1) return;
+
+                    const pStart = this.parseDate(predTask.start);
+                    const pOffset = this.diffDays(pStart, this.startDate);
+                    const x1 = (pOffset + (predTask.duration || 1)) * this.cellWidth;
+                    const y1 = (predIdx * this.rowHeight) + (this.rowHeight / 2);
+
+                    const tStart = this.parseDate(t.start);
+                    const tOffset = this.diffDays(tStart, this.startDate);
+                    const x2 = tOffset * this.cellWidth;
+                    const y2 = (targetIdx * this.rowHeight) + (this.rowHeight / 2);
+
+                    const midX = x1 + 10;
+                    const pathD = `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`;
+
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', pathD);
+                    path.setAttribute('stroke', '#64748b');
+                    path.setAttribute('stroke-width', '1.5');
+                    path.setAttribute('fill', 'none');
+                    path.setAttribute('marker-end', 'url(#arrow)');
+                    path.setAttribute('stroke-dasharray', '3,3');
+
+                    this.dom.svgLayer.appendChild(path);
+                });
+            });
+        }
+
+        fetchFromGoogleSheet(isInitial = false) {
+            const gasUrl = this.dom.inputGasUrl.value.trim() || this.gasWebappUrl;
+            const sheetId = this.dom.inputGsheetId.value.trim() || this.spreadsheetId;
+
+            if (gasUrl) {
+                const callbackName = 'ganttGasCallback_' + Date.now();
+                const oldScript = document.getElementById('gas-jsonp-script');
+                if (oldScript) oldScript.remove();
+
+                window[callbackName] = (resData) => {
+                    delete window[callbackName];
+                    const scriptElem = document.getElementById('gas-jsonp-script');
+                    if (scriptElem) scriptElem.remove();
+
+                    if (Array.isArray(resData) && resData.length > 0) {
+                        this.tasks = resData;
+                        // 載入成功時強制解除自訂日期鎖定，重新由任務算日期邊界
+                        this.userCustomDates = false;
+                        this.projStartDateStr = '';
+                        this.projEndDateStr = '';
+                        localStorage.removeItem('gantt_proj_start');
+                        localStorage.removeItem('gantt_proj_end');
+
+                        this.saveState();
+                        this.render();
+                        this.showToast(`成功從 Google Sheet 載入 ${resData.length} 筆任務並更新專案日期！`);
+                    } else if (!isInitial) {
+                        this.showToast("試算表尚無任務資料，可點擊「寫入/同步至 Google Sheet」初始化寫入資料。", "info");
+                    }
+                };
+
+                const script = document.createElement('script');
+                script.id = 'gas-jsonp-script';
+                script.src = `${gasUrl}?callback=${callbackName}`;
+                script.onerror = () => {
+                    delete window[callbackName];
+                    if (sheetId) {
+                        this.fetchFromGviz(sheetId, isInitial);
+                    }
+                };
+                document.body.appendChild(script);
+                return;
+            }
+
+            if (sheetId) {
+                this.fetchFromGviz(sheetId, isInitial);
+            }
+        }
+
+        fetchFromGviz(sheetId, isInitial) {
+            const callbackName = 'ganttGvizCallback_' + Date.now();
+            const oldScript = document.getElementById('gsheet-jsonp-script');
             if (oldScript) oldScript.remove();
 
-            window[callbackName] = (resData) => {
+            window[callbackName] = (jsonObj) => {
                 delete window[callbackName];
-                const scriptElem = document.getElementById('gas-jsonp-script');
+                const scriptElem = document.getElementById('gsheet-jsonp-script');
                 if (scriptElem) scriptElem.remove();
 
-                if (Array.isArray(resData) && resData.length > 0) {
-                    this.tasks = resData;
-                    // 自動解鎖自訂日期鎖定，動態計算專案範圍
+                if (!jsonObj || !jsonObj.table || !jsonObj.table.rows) {
+                    if (!isInitial) this.showToast("Google Sheet 中無資料或格式不正確", "error");
+                    return;
+                }
+
+                const rows = jsonObj.table.rows;
+                if (rows.length === 0) {
+                    if (!isInitial) this.showToast("Google Sheet 目前為空白！請點擊「寫入/同步至 Google Sheet」寫入資料。", "info");
+                    return;
+                }
+
+                const parsedTasks = [];
+                rows.forEach((r, idx) => {
+                    if (!r.c) return;
+                    const c = r.c;
+                    const id = c[0] ? (parseInt(c[0].v) || idx + 1) : idx + 1;
+                    const name = c[1] ? String(c[1].v) : `Task ${id}`;
+                    const owner = c[2] ? String(c[2].v) : '';
+                    
+                    let startStr = "2026-08-01";
+                    if (c[3]) {
+                        if (typeof c[3].v === 'string' && c[3].v.startsWith('Date(')) {
+                            const dParts = c[3].v.match(/\d+/g);
+                            if (dParts && dParts.length >= 3) {
+                                const d = new Date(dParts[0], dParts[1], dParts[2]);
+                                startStr = this.formatDateISO(d);
+                            }
+                        } else if (c[3].f) {
+                            startStr = c[3].f.replace(/\//g, '-');
+                        } else {
+                            startStr = String(c[3].v);
+                        }
+                    }
+
+                    const duration = c[4] ? (parseInt(c[4].v) || 1) : 1;
+                    const progress = c[5] ? Math.round((parseFloat(c[5].v) <= 1 ? parseFloat(c[5].v) * 100 : parseFloat(c[5].v))) : 0;
+                    const predecessor = c[6] ? String(c[6].v) : '';
+                    const parentId = (c[7] && c[7].v !== null && c[7].v !== '') ? parseInt(c[7].v) : null;
+                    const remark = c[8] ? String(c[8].v) : '';
+                    const color = c[9] ? String(c[9].v) : 'blue';
+                    const isMilestone = c[10] ? (String(c[10].v).toLowerCase() === 'true' || c[10].v === 1) : (duration === 0);
+
+                    parsedTasks.push({
+                        id,
+                        name,
+                        owner,
+                        start: startStr,
+                        duration,
+                        progress,
+                        predecessor,
+                        parentId: isNaN(parentId) ? null : parentId,
+                        remark,
+                        color,
+                        isMilestone,
+                        expanded: true
+                    });
+                });
+
+                if (parsedTasks.length > 0) {
+                    this.tasks = parsedTasks;
+                    // 載入成功時強制解除自訂日期鎖定，重新由任務算日期邊界
                     this.userCustomDates = false;
+                    this.projStartDateStr = '';
+                    this.projEndDateStr = '';
+                    localStorage.removeItem('gantt_proj_start');
+                    localStorage.removeItem('gantt_proj_end');
+
                     this.saveState();
                     this.render();
-                    this.showToast(`成功從 Google Sheet 載入 ${resData.length} 筆任務並自動更新專案時間！`);
-                } else if (!isInitial) {
-                    this.showToast("試算表尚無任務資料，可直接點擊「寫入/同步至 Google Sheet」初始化寫入資料。", "info");
+                    this.showToast(`成功載入 ${parsedTasks.length} 筆任務資料並更新專案日期！`);
                 }
             };
 
+            const jsonpUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=responseHandler:${callbackName}`;
+            
             const script = document.createElement('script');
-            script.id = 'gas-jsonp-script';
-            script.src = `${gasUrl}?callback=${callbackName}`;
+            script.id = 'gsheet-jsonp-script';
+            script.src = jsonpUrl;
             script.onerror = () => {
                 delete window[callbackName];
-                if (sheetId) {
-                    this.fetchFromGviz(sheetId, isInitial);
+                if (!isInitial) {
+                    this.showToast("無法載入 Google Sheet，請確認權限是否開啟為「知道連結的任何人」", "error");
                 }
             };
             document.body.appendChild(script);
-            return;
         }
 
-        if (sheetId) {
-            this.fetchFromGviz(sheetId, isInitial);
+        async pushToGoogleSheet() {
+            let gasUrl = this.dom.inputGasUrl.value.trim();
+            const defaultGasUrl = 'https://script.google.com/macros/s/AKfycbwVJJvvAnX6768WFY9-QY6vbDeGQnJM2rFFZEEdGr8zVJvpZFM3LBqSBWYNIVPnwp2O/exec';
+            
+            if (!gasUrl || !gasUrl.startsWith('http')) {
+                gasUrl = defaultGasUrl;
+                this.dom.inputGasUrl.value = gasUrl;
+            }
+
+            try {
+                this.showToast("正在寫入/同步資料至 Google Sheet...", "info");
+                await fetch(gasUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.tasks)
+                });
+
+                this.showToast("已成功將最新甘特圖任務寫入同步至 Google Sheet！");
+                localStorage.setItem('gantt_gas_url', gasUrl);
+                this.gasWebappUrl = gasUrl;
+            } catch (err) {
+                this.showToast("寫入失敗：" + err.message, "error");
+            }
         }
-    }
 
-    fetchFromGviz(sheetId, isInitial) {
-        const callbackName = 'ganttGvizCallback_' + Date.now();
-        const oldScript = document.getElementById('gsheet-jsonp-script');
-        if (oldScript) oldScript.remove();
+        saveState() {
+            localStorage.setItem('gantt_tasks_data', JSON.stringify(this.tasks));
+        }
 
-        window[callbackName] = (jsonObj) => {
-            delete window[callbackName];
-            const scriptElem = document.getElementById('gsheet-jsonp-script');
-            if (scriptElem) scriptElem.remove();
+        bindEvents() {
+            this.dom.taskTableBody.addEventListener('scroll', () => {
+                this.dom.ganttBodyContainer.scrollTop = this.dom.taskTableBody.scrollTop;
+            });
+            this.dom.ganttBodyContainer.addEventListener('scroll', () => {
+                this.dom.taskTableBody.scrollTop = this.dom.ganttBodyContainer.scrollTop;
+                this.dom.ganttHeaderContainer.scrollLeft = this.dom.ganttBodyContainer.scrollLeft;
+            });
 
-            if (!jsonObj || !jsonObj.table || !jsonObj.table.rows) {
-                if (!isInitial) this.showToast("Google Sheet 中無資料或格式不正確", "error");
-                return;
+            if (this.dom.inputProjStart) {
+                this.dom.inputProjStart.onchange = (e) => {
+                    const val = e.target.value;
+                    if (val) {
+                        this.projStartDateStr = val;
+                        this.userCustomDates = true;
+                        localStorage.setItem('gantt_proj_start', val);
+                        this.render();
+                        this.showToast(`專案起始時間已變更為：${val}`);
+                    }
+                };
             }
 
-            const rows = jsonObj.table.rows;
-            if (rows.length === 0) {
-                if (!isInitial) this.showToast("Google Sheet 目前為空白！請點擊「寫入/同步至 Google Sheet」寫入初始化資料。", "info");
-                return;
+            if (this.dom.inputProjEnd) {
+                this.dom.inputProjEnd.onchange = (e) => {
+                    const val = e.target.value;
+                    if (val) {
+                        this.projEndDateStr = val;
+                        this.userCustomDates = true;
+                        localStorage.setItem('gantt_proj_end', val);
+                        this.render();
+                        this.showToast(`專案截止時間已變更為：${val}`);
+                    }
+                };
             }
 
-            const parsedTasks = [];
-            rows.forEach((r, idx) => {
-                if (!r.c) return;
-                const c = r.c;
-                const id = c[0] ? (parseInt(c[0].v) || idx + 1) : idx + 1;
-                const name = c[1] ? String(c[1].v) : `Task ${id}`;
-                const owner = c[2] ? String(c[2].v) : '';
-                
-                let startStr = "2026-08-01";
-                if (c[3]) {
-                    if (typeof c[3].v === 'string' && c[3].v.startsWith('Date(')) {
-                        const dParts = c[3].v.match(/\d+/g);
-                        if (dParts && dParts.length >= 3) {
-                            const d = new Date(dParts[0], dParts[1], dParts[2]);
-                            startStr = this.formatDateISO(d);
-                        }
-                    } else if (c[3].f) {
-                        startStr = c[3].f.replace(/\//g, '-');
-                    } else {
-                        startStr = String(c[3].v);
+            const btnAutofit = document.getElementById('btn-autofit-dates');
+            if (btnAutofit) {
+                btnAutofit.onclick = () => {
+                    this.userCustomDates = false;
+                    this.projStartDateStr = '';
+                    this.projEndDateStr = '';
+                    localStorage.removeItem('gantt_proj_start');
+                    localStorage.removeItem('gantt_proj_end');
+                    this.render();
+                    this.showToast("已自動抓取任務最小開始日與最大結束日！");
+                };
+            }
+
+            this.dom.taskTableBody.addEventListener('click', (e) => {
+                const btn = e.target.closest('.btn-toggle-expand');
+                if (btn) {
+                    const id = parseInt(btn.dataset.id);
+                    const task = this.tasks.find(t => t.id === id);
+                    if (task) {
+                        task.expanded = !task.expanded;
+                        this.saveState();
+                        this.render();
                     }
                 }
-
-                const duration = c[4] ? (parseInt(c[4].v) || 1) : 1;
-                const progress = c[5] ? Math.round((parseFloat(c[5].v) <= 1 ? parseFloat(c[5].v) * 100 : parseFloat(c[5].v))) : 0;
-                const predecessor = c[6] ? String(c[6].v) : '';
-                const parentId = (c[7] && c[7].v !== null && c[7].v !== '') ? parseInt(c[7].v) : null;
-                const remark = c[8] ? String(c[8].v) : '';
-                const color = c[9] ? String(c[9].v) : 'blue';
-                const isMilestone = c[10] ? (String(c[10].v).toLowerCase() === 'true' || c[10].v === 1) : (duration === 0);
-
-                parsedTasks.push({
-                    id,
-                    name,
-                    owner,
-                    start: startStr,
-                    duration,
-                    progress,
-                    predecessor,
-                    parentId: isNaN(parentId) ? null : parentId,
-                    remark,
-                    color,
-                    isMilestone,
-                    expanded: true
-                });
             });
 
-            if (parsedTasks.length > 0) {
-                this.tasks = parsedTasks;
-                // 自動解鎖自訂日期鎖定，動態計算專案範圍
-                this.userCustomDates = false;
+            document.getElementById('btn-add-task').onclick = () => this.openCreateModal(false);
+            document.getElementById('btn-add-milestone').onclick = () => this.openCreateModal(true);
+            
+            document.getElementById('btn-expand-all').onclick = () => {
+                this.tasks.forEach(t => t.expanded = true);
                 this.saveState();
                 this.render();
-                this.showToast(`成功載入 ${parsedTasks.length} 筆任務資料！`);
-            }
-        };
+            };
+            
+            document.getElementById('btn-collapse-all').onclick = () => {
+                this.tasks.forEach(t => t.expanded = false);
+                this.saveState();
+                this.render();
+            };
 
-        const jsonpUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=responseHandler:${callbackName}`;
-        
-        const script = document.createElement('script');
-        script.id = 'gsheet-jsonp-script';
-        script.src = jsonpUrl;
-        script.onerror = () => {
-            delete window[callbackName];
-            if (!isInitial) {
-                this.showToast("無法載入 Google Sheet，請確認權限是否開啟為「知道連結的任何人」", "error");
-            }
-        };
-        document.body.appendChild(script);
-    }
+            document.getElementById('btn-today').onclick = () => {
+                const today = new Date();
+                const diffDays = this.diffDays(today, this.startDate);
+                this.dom.ganttBodyContainer.scrollLeft = Math.max(0, (diffDays - 3) * this.cellWidth);
+            };
 
-    async pushToGoogleSheet() {
-        let gasUrl = this.dom.inputGasUrl.value.trim();
-        const defaultGasUrl = 'https://script.google.com/macros/s/AKfycbwVJJvvAnX6768WFY9-QY6vbDeGQnJM2rFFZEEdGr8zVJvpZFM3LBqSBWYNIVPnwp2O/exec';
-        
-        if (!gasUrl || !gasUrl.startsWith('http')) {
-            gasUrl = defaultGasUrl;
-            this.dom.inputGasUrl.value = gasUrl;
-        }
+            document.getElementById('input-search').oninput = (e) => {
+                this.searchTerm = e.target.value;
+                this.render();
+            };
 
-        try {
-            this.showToast("正在寫入/同步資料至 Google Sheet...", "info");
-            await fetch(gasUrl, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(this.tasks)
+            document.querySelectorAll('.view-scale-btn').forEach(btn => {
+                btn.onclick = (e) => {
+                    document.querySelectorAll('.view-scale-btn').forEach(b => b.classList.remove('active', 'bg-brand-600', 'text-white'));
+                    e.target.classList.add('active', 'bg-brand-600', 'text-white');
+                    this.viewScale = e.target.dataset.scale;
+                    this.cellWidth = this.viewScale === 'day' ? 36 : this.viewScale === 'week' ? 24 : 14;
+                    this.render();
+                };
             });
 
-            this.showToast("已成功將最新甘特圖任務寫入同步至 Google Sheet！");
-            localStorage.setItem('gantt_gas_url', gasUrl);
-            this.gasWebappUrl = gasUrl;
-        } catch (err) {
-            this.showToast("寫入失敗：" + err.message, "error");
-        }
-    }
-
-    saveState() {
-        localStorage.setItem('gantt_tasks_data', JSON.stringify(this.tasks));
-    }
-
-    bindEvents() {
-        this.dom.taskTableBody.addEventListener('scroll', () => {
-            this.dom.ganttBodyContainer.scrollTop = this.dom.taskTableBody.scrollTop;
-        });
-        this.dom.ganttBodyContainer.addEventListener('scroll', () => {
-            this.dom.taskTableBody.scrollTop = this.dom.ganttBodyContainer.scrollTop;
-            this.dom.ganttHeaderContainer.scrollLeft = this.dom.ganttBodyContainer.scrollLeft;
-        });
-
-        if (this.dom.inputProjStart) {
-            this.dom.inputProjStart.onchange = (e) => {
-                const val = e.target.value;
-                if (val) {
-                    this.projStartDateStr = val;
-                    this.userCustomDates = true;
-                    localStorage.setItem('gantt_proj_start', val);
-                    this.render();
-                    this.showToast(`專案起始時間已變更為：${val}`);
-                }
+            document.getElementById('btn-export-json').onclick = () => {
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.tasks, null, 2));
+                const downloadAnchor = document.createElement('a');
+                downloadAnchor.setAttribute("href", dataStr);
+                downloadAnchor.setAttribute("download", `gantt_project_${this.formatDateISO(new Date())}.json`);
+                document.body.appendChild(downloadAnchor);
+                downloadAnchor.click();
+                downloadAnchor.remove();
+                this.showToast("已成功匯出 JSON 專案資料！");
             };
-        }
 
-        if (this.dom.inputProjEnd) {
-            this.dom.inputProjEnd.onchange = (e) => {
-                const val = e.target.value;
-                if (val) {
-                    this.projEndDateStr = val;
-                    this.userCustomDates = true;
-                    localStorage.setItem('gantt_proj_end', val);
-                    this.render();
-                    this.showToast(`專案截止時間已變更為：${val}`);
-                }
+            document.getElementById('file-import').onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    try {
+                        const imported = JSON.parse(evt.target.result);
+                        if (Array.isArray(imported)) {
+                            this.tasks = imported;
+                            this.userCustomDates = false;
+                            this.projStartDateStr = '';
+                            this.projEndDateStr = '';
+                            localStorage.removeItem('gantt_proj_start');
+                            localStorage.removeItem('gantt_proj_end');
+                            
+                            this.saveState();
+                            this.render();
+                            this.showToast("專案 JSON 匯入成功！");
+                        }
+                    } catch (err) {
+                        this.showToast("匯入失敗：無效的 JSON 格式", "error");
+                    }
+                };
+                reader.readAsText(file);
             };
-        }
 
-        const btnAutofit = document.getElementById('btn-autofit-dates');
-        if (btnAutofit) {
-            btnAutofit.onclick = () => {
+            document.getElementById('btn-reset-demo').onclick = () => {
+                this.tasks = JSON.parse(JSON.stringify(DEMO_TASKS));
                 this.userCustomDates = false;
                 this.projStartDateStr = '';
                 this.projEndDateStr = '';
                 localStorage.removeItem('gantt_proj_start');
                 localStorage.removeItem('gantt_proj_end');
+                
+                this.saveState();
                 this.render();
-                this.showToast("已自動抓取任務最小開始日與最大結束日！");
+                this.showToast("已重置為預設甘特圖範例資料");
             };
+
+            document.getElementById('btn-print').onclick = () => {
+                window.print();
+            };
+
+            document.getElementById('btn-gsheet-sync').onclick = () => {
+                this.dom.inputGsheetId.value = this.spreadsheetId;
+                this.dom.inputGasUrl.value = this.gasWebappUrl;
+                this.dom.gsheetModal.classList.remove('hidden');
+            };
+
+            document.getElementById('gsheet-modal-close').onclick = () => {
+                this.dom.gsheetModal.classList.add('hidden');
+            };
+
+            document.getElementById('btn-fetch-gsheet').onclick = () => {
+                this.spreadsheetId = this.dom.inputGsheetId.value.trim();
+                this.gasWebappUrl = this.dom.inputGasUrl.value.trim();
+                localStorage.setItem('gantt_gsheet_id', this.spreadsheetId);
+                localStorage.setItem('gantt_gas_url', this.gasWebappUrl);
+                this.fetchFromGoogleSheet();
+            };
+
+            document.getElementById('btn-save-gsheet-config').onclick = () => {
+                this.spreadsheetId = this.dom.inputGsheetId.value.trim();
+                this.gasWebappUrl = this.dom.inputGasUrl.value.trim();
+                localStorage.setItem('gantt_gsheet_id', this.spreadsheetId);
+                localStorage.setItem('gantt_gas_url', this.gasWebappUrl);
+
+                if (this.gasWebappUrl) {
+                    this.pushToGoogleSheet();
+                } else {
+                    this.showToast("連線設定已儲存！");
+                }
+            };
+
+            document.getElementById('modal-close').onclick = () => this.closeModal();
+            document.getElementById('modal-cancel-btn').onclick = () => this.closeModal();
+            this.dom.taskForm.onsubmit = (e) => {
+                e.preventDefault();
+                this.saveModalForm();
+            };
+
+            document.getElementById('modal-delete-btn').onclick = () => {
+                const id = parseInt(document.getElementById('modal-task-id').value);
+                if (id) {
+                    this.deleteTask(id);
+                    this.closeModal();
+                }
+            };
+
+            let isDraggingDivider = false;
+            this.dom.divider.onmousedown = () => { isDraggingDivider = true; };
+            document.onmousemove = (e) => {
+                if (!isDraggingDivider) return;
+                const containerRect = document.getElementById('gantt-workspace').getBoundingClientRect();
+                const newLeftWidth = e.clientX - containerRect.left;
+                if (newLeftWidth > 250 && newLeftWidth < 700) {
+                    this.dom.leftPane.style.width = `${newLeftWidth}px`;
+                }
+            };
+            document.onmouseup = () => { isDraggingDivider = false; };
         }
 
-        this.dom.taskTableBody.addEventListener('click', (e) => {
-            const btn = e.target.closest('.btn-toggle-expand');
-            if (btn) {
-                const id = parseInt(btn.dataset.id);
-                const task = this.tasks.find(t => t.id === id);
-                if (task) {
-                    task.expanded = !task.expanded;
-                    this.saveState();
-                    this.render();
-                }
-            }
-        });
-
-        document.getElementById('btn-add-task').onclick = () => this.openCreateModal(false);
-        document.getElementById('btn-add-milestone').onclick = () => this.openCreateModal(true);
-        
-        document.getElementById('btn-expand-all').onclick = () => {
-            this.tasks.forEach(t => t.expanded = true);
-            this.saveState();
-            this.render();
-        };
-        
-        document.getElementById('btn-collapse-all').onclick = () => {
-            this.tasks.forEach(t => t.expanded = false);
-            this.saveState();
-            this.render();
-        };
-
-        document.getElementById('btn-today').onclick = () => {
-            const today = new Date();
-            const diffDays = this.diffDays(today, this.startDate);
-            this.dom.ganttBodyContainer.scrollLeft = Math.max(0, (diffDays - 3) * this.cellWidth);
-        };
-
-        document.getElementById('input-search').oninput = (e) => {
-            this.searchTerm = e.target.value;
-            this.render();
-        };
-
-        document.querySelectorAll('.view-scale-btn').forEach(btn => {
-            btn.onclick = (e) => {
-                document.querySelectorAll('.view-scale-btn').forEach(b => b.classList.remove('active', 'bg-brand-600', 'text-white'));
-                e.target.classList.add('active', 'bg-brand-600', 'text-white');
-                this.viewScale = e.target.dataset.scale;
-                this.cellWidth = this.viewScale === 'day' ? 36 : this.viewScale === 'week' ? 24 : 14;
+        updateTaskField(id, field, value) {
+            const task = this.tasks.find(t => t.id === id);
+            if (task) {
+                task[field] = value;
+                this.recalculateParents();
+                this.saveState();
                 this.render();
-            };
-        });
+                this.showToast(`已更新 Task #${id} 的 ${field}`);
+            }
+        }
 
-        document.getElementById('btn-export-json').onclick = () => {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.tasks, null, 2));
-            const downloadAnchor = document.createElement('a');
-            downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `gantt_project_${this.formatDateISO(new Date())}.json`);
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
-            this.showToast("已成功匯出 JSON 專案資料！");
-        };
+        recalculateParents() {
+            this.tasks.filter(t => t.parentId === null).forEach(parent => {
+                const children = this.tasks.filter(t => t.parentId === parent.id);
+                if (children.length > 0) {
+                    let minStart = children[0].start;
+                    let maxEnd = this.addDays(this.parseDate(children[0].start), children[0].duration || 1);
+                    let totalProgress = 0;
 
-        document.getElementById('file-import').onchange = (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (evt) => {
-                try {
-                    const imported = JSON.parse(evt.target.result);
-                    if (Array.isArray(imported)) {
-                        this.tasks = imported;
-                        this.userCustomDates = false;
-                        this.saveState();
-                        this.render();
-                        this.showToast("專案 JSON 匯入成功！");
-                    }
-                } catch (err) {
-                    this.showToast("匯入失敗：無效的 JSON 格式", "error");
+                    children.forEach(c => {
+                        if (new Date(c.start) < new Date(minStart)) minStart = c.start;
+                        const cEnd = this.addDays(this.parseDate(c.start), c.duration || 1);
+                        if (cEnd > maxEnd) maxEnd = cEnd;
+                        totalProgress += parseInt(c.progress || 0);
+                    });
+
+                    parent.start = minStart;
+                    const diffDays = Math.ceil((maxEnd - this.parseDate(minStart)) / (1000 * 60 * 60 * 24));
+                    parent.duration = Math.max(1, diffDays);
+                    parent.progress = Math.round(totalProgress / children.length);
                 }
+            });
+        }
+
+        openCreateModal(isMilestone = false) {
+            document.getElementById('modal-title').innerHTML = isMilestone ? '<i class="fa-solid fa-gem text-amber-400"></i> 新增里程碑' : '<i class="fa-solid fa-plus text-brand-400"></i> 新增任務';
+            document.getElementById('modal-task-id').value = '';
+            document.getElementById('modal-task-name').value = '';
+            document.getElementById('modal-task-owner').value = '';
+            document.getElementById('modal-task-start').value = this.dom.inputProjStart ? this.dom.inputProjStart.value : "2026-08-01";
+            document.getElementById('modal-task-duration').value = isMilestone ? 0 : 5;
+            document.getElementById('modal-task-progress').value = 0;
+            document.getElementById('modal-task-predecessor').value = '';
+            document.getElementById('modal-task-remark').value = '';
+            document.getElementById('modal-task-is-milestone').checked = isMilestone;
+            document.getElementById('modal-delete-btn').classList.add('hidden');
+
+            this.populateParentSelect();
+            this.dom.modal.classList.remove('hidden');
+        }
+
+        openEditModal(id) {
+            const task = this.tasks.find(t => t.id === id);
+            if (!task) return;
+
+            document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-brand-400"></i> 編輯任務細節';
+            document.getElementById('modal-task-id').value = task.id;
+            document.getElementById('modal-task-name').value = task.name;
+            document.getElementById('modal-task-owner').value = task.owner || '';
+            document.getElementById('modal-task-start').value = task.start;
+            document.getElementById('modal-task-duration').value = task.duration;
+            document.getElementById('modal-task-progress').value = task.progress;
+            document.getElementById('modal-task-predecessor').value = task.predecessor || '';
+            document.getElementById('modal-task-color').value = task.color || 'blue';
+            document.getElementById('modal-task-remark').value = task.remark || '';
+            document.getElementById('modal-task-is-milestone').checked = !!task.isMilestone;
+            document.getElementById('modal-delete-btn').classList.remove('hidden');
+
+            this.populateParentSelect(task.parentId, task.id);
+            this.dom.modal.classList.remove('hidden');
+        }
+
+        populateParentSelect(currentParentId = null, currentTaskId = null) {
+            const select = document.getElementById('modal-task-parent');
+            select.innerHTML = '<option value="">無 (最上層父任務)</option>';
+            this.tasks.filter(t => t.parentId === null && t.id !== currentTaskId).forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = p.name;
+                if (p.id === currentParentId) opt.selected = true;
+                select.appendChild(opt);
+            });
+        }
+
+        saveModalForm() {
+            const idVal = document.getElementById('modal-task-id').value;
+            const parentVal = document.getElementById('modal-task-parent').value;
+
+            const taskData = {
+                name: document.getElementById('modal-task-name').value,
+                owner: document.getElementById('modal-task-owner').value,
+                start: document.getElementById('modal-task-start').value,
+                duration: parseInt(document.getElementById('modal-task-duration').value) || 0,
+                progress: parseInt(document.getElementById('modal-task-progress').value) || 0,
+                predecessor: document.getElementById('modal-task-predecessor').value,
+                color: document.getElementById('modal-task-color').value,
+                remark: document.getElementById('modal-task-remark').value,
+                isMilestone: document.getElementById('modal-task-is-milestone').checked,
+                parentId: parentVal ? parseInt(parentVal) : null,
+                expanded: true
             };
-            reader.readAsText(file);
-        };
 
-        document.getElementById('btn-reset-demo').onclick = () => {
-            this.tasks = JSON.parse(JSON.stringify(DEMO_TASKS));
-            this.userCustomDates = false;
-            this.saveState();
-            this.render();
-            this.showToast("已重置為預設甘特圖範例資料");
-        };
-
-        document.getElementById('btn-print').onclick = () => {
-            window.print();
-        };
-
-        document.getElementById('btn-gsheet-sync').onclick = () => {
-            this.dom.inputGsheetId.value = this.spreadsheetId;
-            this.dom.inputGasUrl.value = this.gasWebappUrl;
-            this.dom.gsheetModal.classList.remove('hidden');
-        };
-
-        document.getElementById('gsheet-modal-close').onclick = () => {
-            this.dom.gsheetModal.classList.add('hidden');
-        };
-
-        document.getElementById('btn-fetch-gsheet').onclick = () => {
-            this.spreadsheetId = this.dom.inputGsheetId.value.trim();
-            this.gasWebappUrl = this.dom.inputGasUrl.value.trim();
-            localStorage.setItem('gantt_gsheet_id', this.spreadsheetId);
-            localStorage.setItem('gantt_gas_url', this.gasWebappUrl);
-            this.fetchFromGoogleSheet();
-        };
-
-        document.getElementById('btn-save-gsheet-config').onclick = () => {
-            this.spreadsheetId = this.dom.inputGsheetId.value.trim();
-            this.gasWebappUrl = this.dom.inputGasUrl.value.trim();
-            localStorage.setItem('gantt_gsheet_id', this.spreadsheetId);
-            localStorage.setItem('gantt_gas_url', this.gasWebappUrl);
-
-            if (this.gasWebappUrl) {
-                this.pushToGoogleSheet();
+            if (idVal) {
+                const id = parseInt(idVal);
+                const idx = this.tasks.findIndex(t => t.id === id);
+                if (idx !== -1) {
+                    this.tasks[idx] = { ...this.tasks[idx], ...taskData };
+                    this.showToast(`已更新任務: ${taskData.name}`);
+                }
             } else {
-                this.showToast("連線設定已儲存！");
+                const newId = this.tasks.length ? Math.max(...this.tasks.map(t => t.id)) + 1 : 1;
+                this.tasks.push({ id: newId, ...taskData });
+                this.showToast(`已新增任務: ${taskData.name}`);
             }
-        };
 
-        document.getElementById('modal-close').onclick = () => this.closeModal();
-        document.getElementById('modal-cancel-btn').onclick = () => this.closeModal();
-        this.dom.taskForm.onsubmit = (e) => {
-            e.preventDefault();
-            this.saveModalForm();
-        };
-
-        document.getElementById('modal-delete-btn').onclick = () => {
-            const id = parseInt(document.getElementById('modal-task-id').value);
-            if (id) {
-                this.deleteTask(id);
-                this.closeModal();
-            }
-        };
-
-        let isDraggingDivider = false;
-        this.dom.divider.onmousedown = () => { isDraggingDivider = true; };
-        document.onmousemove = (e) => {
-            if (!isDraggingDivider) return;
-            const containerRect = document.getElementById('gantt-workspace').getBoundingClientRect();
-            const newLeftWidth = e.clientX - containerRect.left;
-            if (newLeftWidth > 250 && newLeftWidth < 700) {
-                this.dom.leftPane.style.width = `${newLeftWidth}px`;
-            }
-        };
-        document.onmouseup = () => { isDraggingDivider = false; };
-    }
-
-    updateTaskField(id, field, value) {
-        const task = this.tasks.find(t => t.id === id);
-        if (task) {
-            task[field] = value;
             this.recalculateParents();
             this.saveState();
             this.render();
-            this.showToast(`已更新 Task #${id} 的 ${field}`);
+            this.closeModal();
+        }
+
+        deleteTask(id) {
+            this.tasks = this.tasks.filter(t => t.id !== id && t.parentId !== id);
+            this.saveState();
+            this.render();
+            this.showToast(`已刪除任務 #${id}`);
+        }
+
+        closeModal() {
+            this.dom.modal.classList.add('hidden');
+        }
+
+        showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-2.5 rounded-lg shadow-xl text-xs font-semibold text-white flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto ${
+                type === 'error' ? 'bg-rose-600' : 'bg-slate-800 border border-slate-700'
+            }`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-rose-300' : 'fa-circle-check text-emerald-400'}"></i> ${message}`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
         }
     }
 
-    recalculateParents() {
-        this.tasks.filter(t => t.parentId === null).forEach(parent => {
-            const children = this.tasks.filter(t => t.parentId === parent.id);
-            if (children.length > 0) {
-                let minStart = children[0].start;
-                let maxEnd = this.addDays(this.parseDate(children[0].start), children[0].duration || 1);
-                let totalProgress = 0;
-
-                children.forEach(c => {
-                    if (new Date(c.start) < new Date(minStart)) minStart = c.start;
-                    const cEnd = this.addDays(this.parseDate(c.start), c.duration || 1);
-                    if (cEnd > maxEnd) maxEnd = cEnd;
-                    totalProgress += parseInt(c.progress || 0);
-                });
-
-                parent.start = minStart;
-                const diffDays = Math.ceil((maxEnd - this.parseDate(minStart)) / (1000 * 60 * 60 * 24));
-                parent.duration = Math.max(1, diffDays);
-                parent.progress = Math.round(totalProgress / children.length);
-            }
-        });
-    }
-
-    openCreateModal(isMilestone = false) {
-        document.getElementById('modal-title').innerHTML = isMilestone ? '<i class="fa-solid fa-gem text-amber-400"></i> 新增里程碑' : '<i class="fa-solid fa-plus text-brand-400"></i> 新增任務';
-        document.getElementById('modal-task-id').value = '';
-        document.getElementById('modal-task-name').value = '';
-        document.getElementById('modal-task-owner').value = '';
-        document.getElementById('modal-task-start').value = this.dom.inputProjStart ? this.dom.inputProjStart.value : "2026-08-01";
-        document.getElementById('modal-task-duration').value = isMilestone ? 0 : 5;
-        document.getElementById('modal-task-progress').value = 0;
-        document.getElementById('modal-task-predecessor').value = '';
-        document.getElementById('modal-task-remark').value = '';
-        document.getElementById('modal-task-is-milestone').checked = isMilestone;
-        document.getElementById('modal-delete-btn').classList.add('hidden');
-
-        this.populateParentSelect();
-        this.dom.modal.classList.remove('hidden');
-    }
-
-    openEditModal(id) {
-        const task = this.tasks.find(t => t.id === id);
-        if (!task) return;
-
-        document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-brand-400"></i> 編輯任務細節';
-        document.getElementById('modal-task-id').value = task.id;
-        document.getElementById('modal-task-name').value = task.name;
-        document.getElementById('modal-task-owner').value = task.owner || '';
-        document.getElementById('modal-task-start').value = task.start;
-        document.getElementById('modal-task-duration').value = task.duration;
-        document.getElementById('modal-task-progress').value = task.progress;
-        document.getElementById('modal-task-predecessor').value = task.predecessor || '';
-        document.getElementById('modal-task-color').value = task.color || 'blue';
-        document.getElementById('modal-task-remark').value = task.remark || '';
-        document.getElementById('modal-task-is-milestone').checked = !!task.isMilestone;
-        document.getElementById('modal-delete-btn').classList.remove('hidden');
-
-        this.populateParentSelect(task.parentId, task.id);
-        this.dom.modal.classList.remove('hidden');
-    }
-
-    populateParentSelect(currentParentId = null, currentTaskId = null) {
-        const select = document.getElementById('modal-task-parent');
-        select.innerHTML = '<option value="">無 (最上層父任務)</option>';
-        this.tasks.filter(t => t.parentId === null && t.id !== currentTaskId).forEach(p => {
-            const opt = document.createElement('option');
-            opt.value = p.id;
-            opt.textContent = p.name;
-            if (p.id === currentParentId) opt.selected = true;
-            select.appendChild(opt);
-        });
-    }
-
-    saveModalForm() {
-        const idVal = document.getElementById('modal-task-id').value;
-        const parentVal = document.getElementById('modal-task-parent').value;
-
-        const taskData = {
-            name: document.getElementById('modal-task-name').value,
-            owner: document.getElementById('modal-task-owner').value,
-            start: document.getElementById('modal-task-start').value,
-            duration: parseInt(document.getElementById('modal-task-duration').value) || 0,
-            progress: parseInt(document.getElementById('modal-task-progress').value) || 0,
-            predecessor: document.getElementById('modal-task-predecessor').value,
-            color: document.getElementById('modal-task-color').value,
-            remark: document.getElementById('modal-task-remark').value,
-            isMilestone: document.getElementById('modal-task-is-milestone').checked,
-            parentId: parentVal ? parseInt(parentVal) : null,
-            expanded: true
-        };
-
-        if (idVal) {
-            const id = parseInt(idVal);
-            const idx = this.tasks.findIndex(t => t.id === id);
-            if (idx !== -1) {
-                this.tasks[idx] = { ...this.tasks[idx], ...taskData };
-                this.showToast(`已更新任務: ${taskData.name}`);
-            }
-        } else {
-            const newId = this.tasks.length ? Math.max(...this.tasks.map(t => t.id)) + 1 : 1;
-            this.tasks.push({ id: newId, ...taskData });
-            this.showToast(`已新增任務: ${taskData.name}`);
-        }
-
-        this.recalculateParents();
-        this.saveState();
-        this.render();
-        this.closeModal();
-    }
-
-    deleteTask(id) {
-        this.tasks = this.tasks.filter(t => t.id !== id && t.parentId !== id);
-        this.saveState();
-        this.render();
-        this.showToast(`已刪除任務 #${id}`);
-    }
-
-    closeModal() {
-        this.dom.modal.classList.add('hidden');
-    }
-
-    showToast(message, type = 'success') {
-        const container = document.getElementById('toast-container');
-        const toast = document.createElement('div');
-        toast.className = `px-4 py-2.5 rounded-lg shadow-xl text-xs font-semibold text-white flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto ${
-            type === 'error' ? 'bg-rose-600' : 'bg-slate-800 border border-slate-700'
-        }`;
-        toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-rose-300' : 'fa-circle-check text-emerald-400'}"></i> ${message}`;
-        container.appendChild(toast);
-
-        setTimeout(() => {
-            toast.classList.remove('translate-y-2', 'opacity-0');
-        }, 10);
-
-        setTimeout(() => {
-            toast.classList.add('opacity-0', 'translate-y-2');
-            setTimeout(() => toast.remove(), 300);
-        }, 3000);
-    }
-}
-
-let app;
-window.onload = () => {
-    app = new GanttApp();
-};
+    let app;
+    window.onload = () => {
+        app = new GanttApp();
+    };
+</script>
